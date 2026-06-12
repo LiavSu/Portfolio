@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liav Sulimani — I ship AI & automation</title>
+<style>
+  :root{
+    --bg:#fff8ef;          /* warm off-white */
+    --ink:#15212b;         /* near-black ink */
+    --muted:#5d6b78;
+    --teal:#08b9c9;        /* cyan/teal */
+    --teal-d:#0795a3;
+    --orange:#ff7a2f;      /* vivid orange */
+    --orange-d:#f25c12;
+    --pink:#ffd9c2;        /* pastel */
+    --mint:#cdeff2;        /* pastel */
+    --card:#ffffff;
+    --line:#f0e3d2;
+    --maxw:1080px;
+    --sh:0 18px 40px -22px rgba(20,40,60,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Roboto,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  .accent{color:var(--orange)}
+  .tealtxt{color:var(--teal-d)}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:40;background:rgba(255,248,239,.82);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .brand{font-weight:800;font-size:18px;letter-spacing:-.2px}
+  .brand .dot{color:var(--orange)}
+  .navlinks{display:flex;gap:24px;align-items:center}
+  .navlinks a{color:var(--muted);font-size:14px;font-weight:600;transition:color .2s}
+  .navlinks a:hover{color:var(--teal-d)}
+  .lang{border:2px solid var(--ink);border-radius:30px;padding:6px 14px;color:var(--ink);
+    font-size:13px;font-weight:700;cursor:pointer;background:transparent;transition:.18s}
+  .lang:hover{background:var(--ink);color:#fff}
+  @media(max-width:680px){.navlinks a:not(.lang){display:none}}
+
+  /* blobs */
+  .blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;z-index:0}
+  .b1{width:380px;height:380px;background:var(--mint);top:-120px;right:-80px}
+  .b2{width:320px;height:320px;background:var(--pink);top:160px;left:-120px}
+
+  /* hero */
+  header{position:relative;padding:84px 0 56px;overflow:hidden}
+  header .wrap{position:relative;z-index:2}
+  .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--teal);
+    color:var(--teal-d);font-weight:700;font-size:13px;padding:7px 14px;border-radius:30px;box-shadow:var(--sh)}
+  .pill .live{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,122,47,.25)}
+  h1{font-size:clamp(38px,7vw,68px);line-height:1.02;font-weight:900;letter-spacing:-1.5px;margin:20px 0 18px;max-width:14ch}
+  h1 .hl{background:linear-gradient(120deg,var(--orange),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{color:var(--muted);font-size:clamp(17px,2.3vw,21px);max-width:600px;font-weight:500}
+  .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
+  .btn{padding:14px 26px;border-radius:34px;font-weight:800;font-size:15px;transition:transform .15s,box-shadow .2s;display:inline-flex;align-items:center;gap:8px}
+  .btn.primary{background:var(--orange);color:#fff;box-shadow:0 14px 30px -10px rgba(255,122,47,.7)}
+  .btn.primary:hover{transform:translateY(-3px);background:var(--orange-d)}
+  .btn.ghost{background:#fff;border:2px solid var(--ink);color:var(--ink)}
+  .btn.ghost:hover{transform:translateY(-3px);background:var(--ink);color:#fff}
+
+  /* marquee strip */
+  .strip{background:var(--ink);color:#fff;padding:14px 0;overflow:hidden;white-space:nowrap}
+  .strip .run{display:inline-block;animation:scroll 22s linear infinite;font-weight:800;font-size:15px;letter-spacing:.5px}
+  .strip .run span{margin:0 26px;opacity:.92}
+  .strip .run .o{color:var(--orange)}
+  .strip .run .t{color:var(--teal)}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  section{position:relative;padding:64px 0}
+  .kicker{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--orange);font-weight:800}
+  h2{font-size:clamp(28px,4.5vw,42px);font-weight:900;letter-spacing:-1px;margin:8px 0 20px}
+
+  /* about + stats */
+  .about p{color:var(--muted);font-size:18px;max-width:720px;font-weight:500}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  .stat{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--sh);position:relative;overflow:hidden}
+  .stat::after{content:"";position:absolute;top:0;left:0;width:100%;height:6px;background:linear-gradient(90deg,var(--teal),var(--orange))}
+  .stat .n{font-size:34px;font-weight:900;letter-spacing:-1px}
+  .stat:nth-child(1) .n{color:var(--teal-d)} .stat:nth-child(2) .n{color:var(--orange-d)} .stat:nth-child(3) .n{color:var(--teal-d)}
+  .stat .l{color:var(--muted);font-size:14px;margin-top:6px;font-weight:600}
+  @media(max-width:680px){.stats{grid-template-columns:1fr}}
+
+  /* projects */
+  .proj{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:center;
+    background:var(--card);border:2px solid var(--line);border-radius:24px;padding:28px;margin-bottom:26px;box-shadow:var(--sh)}
+  .proj:nth-child(odd) .media{order:2}
+  .media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;
+    display:flex;align-items:center;justify-content:center;text-align:center}
+  .m-teal{background:linear-gradient(135deg,var(--mint),#a8e6ec)}
+  .m-orange{background:linear-gradient(135deg,var(--pink),#ffc09f)}
+  .m-mix{background:linear-gradient(135deg,#cdeff2,#ffd9c2)}
+  /* real media */
+  .media video,.media img{width:100%;height:100%;object-fit:cover;display:block}
+  .m-video{aspect-ratio:16/9}
+  .m-phone{aspect-ratio:9/16;max-width:280px;margin:0 auto;border:7px solid var(--ink);
+    border-radius:30px;box-shadow:var(--sh)}
+  .m-phone img{border-radius:22px}
+  #stShot{transition:opacity .35s ease}
+  /* slideshow arrows */
+  .m-phone .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;
+    width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--orange);color:#fff;font-size:24px;font-weight:900;line-height:1;
+    display:flex;align-items:center;justify-content:center;box-shadow:var(--sh);transition:.15s}
+  .m-phone .nav:hover{background:var(--orange-d);transform:translateY(-50%) scale(1.08)}
+  .m-phone .nav.prev{left:-18px}
+  .m-phone .nav.next{right:-18px}
+  .dots{position:absolute;bottom:10px;left:0;right:0;display:flex;gap:6px;justify-content:center;z-index:3}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.45)}
+  .dots i.on{background:#fff;width:16px;border-radius:4px}
+  /* tap-for-sound overlay */
+  .unmute{position:absolute;bottom:14px;right:14px;z-index:4;border:none;cursor:pointer;
+    background:var(--ink);color:#fff;font-weight:800;font-size:13px;padding:9px 15px;border-radius:30px;
+    box-shadow:var(--sh);transition:.18s}
+  .unmute:hover{background:var(--orange)}
+  .unmute.hide{display:none}
+  html[dir="rtl"] .unmute{right:auto;left:14px}
+  /* education card */
+  .edu-card{background:var(--card);border:2px solid var(--line);border-inline-start:8px solid var(--teal);
+    border-radius:18px;padding:22px;box-shadow:var(--sh);margin-bottom:20px}
+  .edu-card h4{font-size:16px;font-weight:900;margin-bottom:8px}
+  .edu-card p{color:var(--muted);font-weight:500;font-size:15px;margin-bottom:12px;max-width:760px}
+  .badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-weight:800;
+    border-radius:30px;padding:5px 14px;font-size:12px;box-shadow:var(--sh)}
+  .badge.live{color:#fff;background:var(--orange)}
+  .proj h3{font-size:25px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
+  .proj .role{color:var(--teal-d);font-size:14px;font-weight:800;margin-bottom:12px}
+  .proj p{color:var(--muted);font-size:15.5px;margin-bottom:16px;font-weight:500}
+  .tags{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:12px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:5px 11px}
+  @media(max-width:780px){.proj{grid-template-columns:1fr}.proj:nth-child(odd) .media{order:0}}
+
+  /* skills */
+  .skillgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .skillcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--sh)}
+  .skillcard h4{font-size:15px;font-weight:900;margin-bottom:12px;display:flex;align-items:center;gap:9px}
+  .skillcard h4::before{content:"";width:14px;height:14px;border-radius:4px}
+  .skillcard:nth-child(1) h4::before{background:var(--teal)}
+  .skillcard:nth-child(2) h4::before{background:var(--orange)}
+  .skillcard:nth-child(3) h4::before{background:var(--teal)}
+  .skillcard:nth-child(4) h4::before{background:var(--orange)}
+  .skillcard .row{display:flex;flex-wrap:wrap;gap:8px}
+  @media(max-width:680px){.skillgrid{grid-template-columns:1fr}}
+
+  /* contact */
+  .contact-box{background:linear-gradient(135deg,var(--ink),#1d3140);border-radius:28px;padding:48px 32px;text-align:center;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sh)}
+  .contact-box::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--orange);opacity:.25;filter:blur(60px);top:-80px;right:-40px}
+  .contact-box::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--teal);opacity:.3;filter:blur(60px);bottom:-90px;left:-40px}
+  .contact-box .inner{position:relative;z-index:2}
+  .contact-box h2{color:#fff}
+  .contact-box p{color:#cdd8e0;max-width:560px;margin:0 auto 24px;font-weight:500;font-size:17px}
+  .contact-box .cta{justify-content:center}
+  .contact-box .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+  .contact-box .btn.ghost:hover{background:#fff;color:var(--ink)}
+
+  footer{padding:30px 0;text-align:center;color:var(--muted);font-size:13px;font-weight:600}
+
+  [hidden]{display:none!important}
+  html[dir="rtl"] .proj:nth-child(odd) .media{order:0}
+  html[dir="rtl"] .badge{left:auto;right:14px}
+  html[dir="rtl"] h1{margin-left:auto}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="brand">Liav Sulimani<span class="dot">.</span></div>
+  <div class="navlinks">
+    <a href="#about" data-en="About" data-he="אודות">About</a>
+    <a href="#work" data-en="Work" data-he="עבודות">Work</a>
+    <a href="#skills" data-en="Stack" data-he="כלים">Stack</a>
+    <a href="#contact" data-en="Contact" data-he="צור קשר">Contact</a>
+    <button class="lang" id="langBtn">עברית</button>
+  </div>
+</div></nav>
+
+<header>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <span class="pill"><span class="live"></span><span data-en="Currently shipping a revenue-generating product" data-he="כרגע משיק מוצר שמניב הכנסה">Currently shipping a revenue-generating product</span></span>
+    <h1 data-en="I turn real problems into <span class='hl'>systems that ship</span>." data-he="אני הופך בעיות אמיתיות ל<span class='hl'>מערכות שעובדות</span>.">I turn real problems into <span class="hl">systems that ship</span>.</h1>
+    <p class="lead" data-en="Economics &amp; Management student who designs and builds AI &amp; automation end-to-end — alone, fast, and in production. Not demos. Working products people pay for." data-he="סטודנט לכלכלה וניהול שמתכנן ובונה מערכות AI ואוטומציה מקצה לקצה — לבד, מהר, ובאוויר. לא דמואים. מוצרים אמיתיים שאנשים משלמים עליהם.">Economics &amp; Management student who designs and builds AI &amp; automation end-to-end — alone, fast, and in production. Not demos. Working products people pay for.</p>
+    <div class="cta">
+      <a class="btn primary" href="#work" data-en="See what I built →" data-he="מה בניתי →">See what I built →</a>
+      <a class="btn ghost" href="mailto:sanliav7@gmail.com" data-en="Email me" data-he="כתבו לי">Email me</a>
+    </div>
+  </div>
+</header>
+
+<div class="strip"><div class="run">
+  <span class="o">●</span> <span data-en="COMPUTER VISION" data-he="ראיית מחשב">COMPUTER VISION</span> <span class="t">●</span> <span data-en="WORKFLOW AUTOMATION" data-he="אוטומציית תהליכים">WORKFLOW AUTOMATION</span> <span class="o">●</span> <span data-en="API INTEGRATION" data-he="חיבורי API">API INTEGRATION</span> <span class="t">●</span> <span data-en="FULL-STACK WEB" data-he="פולסטאק">FULL-STACK WEB</span> <span class="o">●</span> <span data-en="FINTECH" data-he="פינטק">FINTECH</span> <span class="t">●</span>
+  <span class="o">●</span> <span data-en="COMPUTER VISION" data-he="ראיית מחשב">COMPUTER VISION</span> <span class="t">●</span> <span data-en="WORKFLOW AUTOMATION" data-he="אוטומציית תהליכים">WORKFLOW AUTOMATION</span> <span class="o">●</span> <span data-en="API INTEGRATION" data-he="חיבורי API">API INTEGRATION</span> <span class="t">●</span> <span data-en="FULL-STACK WEB" data-he="פולסטאק">FULL-STACK WEB</span> <span class="o">●</span> <span data-en="FINTECH" data-he="פינטק">FINTECH</span> <span class="t">●</span>
+</div></div>
+
+<section id="about" class="about"><div class="wrap">
+  <div class="kicker" data-en="About" data-he="אודות">About</div>
+  <h2 data-en="Business brain. Builder's hands. Fast." data-he="ראש עסקי. ידיים של בונה. מהיר.">Business brain. Builder's hands. Fast.</h2>
+  <p data-en="I don't stop at an idea — I design the whole system and put it in front of real users. I pick whatever model or API does the job best (Claude, Gemini, Grok, Groq) and wire in fallbacks so nothing breaks. Speed is the point: a full computer-vision highlights product in one month, a fintech terminal in three days, a voice-planner in two. On top of building, I've managed a team of 10 since 2021." data-he="אני לא נעצר ברעיון — מתכנן את כל המערכת ושם אותה מול משתמשים אמיתיים. בוחר את המודל או ה-API שעושה את העבודה הכי טוב (Claude, Gemini, Grok, Groq) ומוסיף גיבוי כדי ששום דבר לא ייפול. המהירות היא העיקר: מוצר היילייטס בראיית מחשב תוך חודש, טרמינל פינטק תוך 3 ימים, מתכנן קולי תוך יומיים. ובמקביל אני מנהל צוות של 10 עובדים מאז 2021.">I don't stop at an idea — I design the whole system and put it in front of real users. I pick whatever model or API does the job best (Claude, Gemini, Grok, Groq) and wire in fallbacks so nothing breaks. Speed is the point: a full computer-vision highlights product in one month, a fintech terminal in three days, a voice-planner in two. On top of building, I've managed a team of 10 since 2021.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">3</div><div class="l" data-en="Full products shipped solo" data-he="מוצרים שלמים שהושקו לבד">Full products shipped solo</div></div>
+    <div class="stat"><div class="n">~3,000</div><div class="l" data-en="Monthly players my live product reaches" data-he="שחקנים בחודש שהמוצר החי מגיע אליהם">Monthly players my live product reaches</div></div>
+    <div class="stat"><div class="n">10</div><div class="l" data-en="People I've led as shift manager since 2021" data-he="עובדים שאני מנהל כאחמ״ש מאז 2021">People I've led as shift manager since 2021</div></div>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="kicker" data-en="Selected work" data-he="עבודות נבחרות">Selected work</div>
+  <h2 data-en="Three systems, all built solo." data-he="שלוש מערכות, כולן נבנו לבד.">Three systems, all built solo.</h2>
+
+  <div class="proj">
+    <div class="media m-video m-orange">
+      <span class="badge live" data-en="LIVE · MAKING MONEY" data-he="חי · מניב הכנסה">LIVE · MAKING MONEY</span>
+      <video id="laserVid" src="./assets/laser-demo.mp4" autoplay loop muted playsinline controls></video>
+      <button class="unmute" id="unmuteBtn" data-en="🔊 Tap for sound" data-he="🔊 הקש לקול">🔊 Tap for sound</button>
+    </div>
+    <div>
+      <h3 data-en="Automated Highlights — Laser Tag" data-he="היילייטס אוטומטיים — לייזר טאג">Automated Highlights — Laser Tag</h3>
+      <div class="role" data-en="Solo · built in 1 month · revenue-generating" data-he="עצמאי · נבנה תוך חודש · מניב הכנסה">Solo · built in 1 month · revenue-generating</div>
+      <p data-en="A pure-algorithm computer-vision engine (no AI) reads 12 live cameras, detects motion spikes, suit hit-flashes and laser fire, and scores every clip with a JSON “drama rating.” It auto-cuts a 2–5 min branded reel per game — intro, watermark, music — and emails a download link + QR. Role-based web app for staff and managers." data-he="מנוע ראיית מחשב אלגוריתמי לגמרי (ללא AI) שקורא 12 מצלמות לייב, מזהה קפיצות תנועה, הבזקי פגיעה ויריות לייזר, ומדרג כל קליפ ב״ציון דרמה״ (JSON). חותך אוטומטית סרטון ממותג של 2–5 דקות לכל משחק — פתיח, סימן מים, מוסיקה — ושולח לינק הורדה + ברקוד. אתר עם הרשאות לעובדים ולמנהלים.">A pure-algorithm computer-vision engine (no AI) reads 12 live cameras, detects motion spikes, suit hit-flashes and laser fire, and scores every clip with a JSON “drama rating.” It auto-cuts a 2–5 min branded reel per game — intro, watermark, music — and emails a download link + QR. Role-based web app for staff and managers.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">SQLite</span><span class="tag">Cloudflare Tunnel</span></div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="media m-phone m-teal">
+      <span class="badge" data-en="BUILT IN 3 DAYS" data-he="נבנה ב-3 ימים">BUILT IN 3 DAYS</span>
+      <img id="stShot" src="./assets/stocktalk-1.jpeg" alt="StockTalk screens" data-imgs="./assets/stocktalk-1.jpeg,./assets/stocktalk-2.jpeg,./assets/stocktalk-3.jpeg,./assets/stocktalk-4.jpeg,./assets/stocktalk-5.jpeg">
+      <button class="nav prev" aria-label="Previous">&#8249;</button>
+      <button class="nav next" aria-label="Next">&#8250;</button>
+      <div class="dots" data-dots></div>
+    </div>
+    <div>
+      <h3>StockTalk</h3>
+      <div class="role" data-en="Solo · built in 3 days · financial terminal &amp; portfolio tracker" data-he="עצמאי · נבנה ב-3 ימים · טרמינל פיננסי ומעקב תיק">Solo · built in 3 days · financial terminal &amp; portfolio tracker</div>
+      <p data-en="Upload a screenshot from any brokerage and it builds a live portfolio — holdings, quantities, entry prices. Live prices &amp; news from Finnhub, X news summarized via Grok + Make twice a day, and a cross-source AI digest from Gemini that flags your own tickers. Drop in a chart and the Claude API returns an entry / stop / exit strategy." data-he="מעלים צילום מכל בית השקעות והמערכת בונה תיק חי — אחזקות, כמויות, מחירי כניסה. מחירים וחדשות בזמן אמת מ-Finnhub, חדשות מ-X מסוכמות דרך Grok + Make פעמיים ביום, וסיכום AI חוצה-מקורות מ-Gemini שמדגיש את המניות שלך. מעלים גרף ו-Claude API מחזיר אסטרטגיית כניסה / סטופ / יציאה.">Upload a screenshot from any brokerage and it builds a live portfolio — holdings, quantities, entry prices. Live prices &amp; news from Finnhub, X news summarized via Grok + Make twice a day, and a cross-source AI digest from Gemini that flags your own tickers. Drop in a chart and the Claude API returns an entry / stop / exit strategy.</p>
+      <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Finnhub</span><span class="tag">Claude API</span></div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="media m-phone m-mix">
+      <span class="badge" data-en="BUILT IN 2 DAYS" data-he="נבנה ביומיים">BUILT IN 2 DAYS</span>
+      <img src="./assets/voiceplan.jpeg" alt="VoicePlan app">
+    </div>
+    <div>
+      <h3>VoicePlan</h3>
+      <div class="role" data-en="Solo · built in 2 days · voice-to-task planner" data-he="עצמאי · נבנה ביומיים · מתכנן משימות מקול">Solo · built in 2 days · voice-to-task planner</div>
+      <p data-en="Speak a memo; ElevenLabs transcribes, Gemini parses it into prioritized tasks, and it syncs to Google Calendar. It spots conflicts, parallelizes what it can, and sends a daily AI schedule summary with practical tips. In daily use by my family." data-he="מקליטים הודעה; ElevenLabs מתמלל, Gemini מפרק למשימות מתועדפות, והכל מסתנכרן ליומן גוגל. מזהה כפילויות, מקביל מה שאפשר, ושולח סיכום לוז יומי עם טיפים מעשיים. בשימוש יומיומי של המשפחה שלי.">Speak a memo; ElevenLabs transcribes, Gemini parses it into prioritized tasks, and it syncs to Google Calendar. It spots conflicts, parallelizes what it can, and sends a daily AI schedule summary with practical tips. In daily use by my family.</p>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">ElevenLabs</span><span class="tag">Gemini</span><span class="tag">Google Calendar</span></div>
+    </div>
+  </div>
+
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="kicker" data-en="My stack" data-he="הכלים שלי">My stack</div>
+  <h2 data-en="What I build with" data-he="עם מה אני בונה">What I build with</h2>
+  <div class="edu-card">
+    <h4 data-en="Studying & specializing" data-he="לומד ומתמחה">Studying & specializing</h4>
+    <p data-en="B.A. Economics & Management, College of Management (2025–2028). I'm specializing in Capital Markets & Finance — leading to an Investment Advisor certificate — and in Data Analysis. Both certificates are expected on graduation in 2028." data-he="תואר ראשון בכלכלה וניהול, המכללה למנהל (2025–2028). מתמחה בשוק ההון ומימון — לקראת רישיון ייעוץ השקעות — ובניתוח נתונים (Data Analysis). שתי התעודות צפויות עם סיום התואר ב-2028.">B.A. Economics &amp; Management, College of Management (2025–2028). I'm specializing in Capital Markets &amp; Finance — leading to an Investment Advisor certificate — and in Data Analysis. Both certificates are expected on graduation in 2028.</p>
+    <div class="row"><span class="tag">Capital Markets &amp; Finance</span><span class="tag" data-en="Investment Advisor (cert.)" data-he="ייעוץ השקעות (רישיון)">Investment Advisor (cert.)</span><span class="tag">Data Analysis</span></div>
+  </div>
+  <div class="skillgrid">
+    <div class="skillcard"><h4 data-en="Programming" data-he="תכנות">Programming</h4><div class="row"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
+    <div class="skillcard"><h4 data-en="AI &amp; APIs" data-he="AI ו-APIs">AI &amp; APIs</h4><div class="row"><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Grok</span><span class="tag">Groq</span><span class="tag">Perplexity</span><span class="tag">ElevenLabs</span></div></div>
+    <div class="skillcard"><h4 data-en="Automation &amp; Data" data-he="אוטומציה ודאטה">Automation &amp; Data</h4><div class="row"><span class="tag">Make</span><span class="tag">REST APIs</span><span class="tag">SQLite</span><span class="tag">Supabase</span></div></div>
+    <div class="skillcard"><h4 data-en="Web &amp; Deploy" data-he="ווב ו-Deploy">Web &amp; Deploy</h4><div class="row"><span class="tag">Next.js</span><span class="tag">Node.js</span><span class="tag">Vercel</span><span class="tag">Cloudflare Tunnel</span></div></div>
+  </div>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <div class="contact-box"><div class="inner">
+    <h2 data-en="Got something worth building?" data-he="יש משהו ששווה לבנות?">Got something worth building?</h2>
+    <p data-en="Looking for a part-time student role in automation, AI, or product — somewhere I can build, integrate and ship. Open to startups." data-he="מחפש משרת סטודנט בתחום אוטומציה, AI או פרודקט — מקום שבו אבנה, אחבר ואשיק. פתוח לסטארטאפים.">Looking for a part-time student role in automation, AI, or product — somewhere I can build, integrate and ship. Open to startups.</p>
+    <div class="cta">
+      <a class="btn primary" href="mailto:sanliav7@gmail.com">sanliav7@gmail.com</a>
+      <a class="btn ghost" href="#" id="liLink" data-en="LinkedIn" data-he="לינקדאין">LinkedIn</a>
+      <a class="btn ghost" href="#" id="ghLink">GitHub</a>
+    </div>
+  </div></div>
+</div></section>
+
+<footer><div class="wrap">© <span id="yr"></span> Liav Sulimani · Ashkelon, Israel</div></footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  var lang = 'en';
+  var btn = document.getElementById('langBtn');
+  function applyLang(l){
+    lang = l;
+    var html = document.documentElement;
+    html.lang = l; html.dir = (l === 'he') ? 'rtl' : 'ltr';
+    btn.textContent = (l === 'he') ? 'English' : 'עברית';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v = el.getAttribute('data-' + l);
+      if(v !== null){ el.innerHTML = v; }
+    });
+  }
+  btn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'he' : 'en'); });
+
+  // tap to unmute the laser video
+  var vid = document.getElementById('laserVid'), um = document.getElementById('unmuteBtn');
+  if(vid && um){
+    um.addEventListener('click', function(){
+      vid.muted = false; vid.volume = 1; vid.play(); um.classList.add('hide');
+    });
+    vid.addEventListener('volumechange', function(){ if(!vid.muted) um.classList.add('hide'); });
+  }
+
+  // StockTalk phone: manual navigation with prev/next arrows
+  var shot = document.getElementById('stShot');
+  if(shot){
+    var list = shot.getAttribute('data-imgs').split(',');
+    var media = shot.parentElement;
+    var dotsBox = media.querySelector('[data-dots]');
+    if(dotsBox){ list.forEach(function(_,k){ var d=document.createElement('i'); if(k===0)d.className='on'; dotsBox.appendChild(d); }); }
+    var dots = dotsBox ? dotsBox.querySelectorAll('i') : [];
+    var i = 0;
+    function show(n){
+      if(dots[i]) dots[i].classList.remove('on');
+      i = (n + list.length) % list.length;
+      shot.style.opacity = '0';
+      shot.src = list[i];
+      if(dots[i]) dots[i].classList.add('on');
+    }
+    shot.addEventListener('load', function(){ shot.style.opacity = '1'; });
+    var prev = media.querySelector('.nav.prev'), next = media.querySelector('.nav.next');
+    if(prev) prev.addEventListener('click', function(){ show(i - 1); });
+    if(next) next.addEventListener('click', function(){ show(i + 1); });
+  }
+</script>
+</body>
+</html>
