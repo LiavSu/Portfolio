@@ -1,58 +1,50 @@
-<div dir="rtl" lang="he">
+# Liav Sulimani — Portfolio
 
-# תיק העבודות של ליאב סולימני
+A single-page personal site for Liav Sulimani. It is bilingual, Hebrew and English, and presents automation work for a student role in automation, AI, or product.
 
-אתר אישי חד-עמודי של ליאב סולימני. האתר דו-לשוני, עברית ואנגלית, ומציג עבודות אוטומציה לקראת משרת סטודנט באוטומציה, ב-AI או בפרודקט.
+The site is live: <https://portfolio-eight-eta-mb6gm0vtxd.vercel.app/>
 
-האתר באוויר: <https://portfolio-eight-eta-mb6gm0vtxd.vercel.app/>
+## What it is
 
-## מה האתר
+One static page, with no build step and no dependencies. A language toggle switches the text between Hebrew and English. In Hebrew, the page direction is right to left.
 
-עמוד סטטי אחד, בלי שלב בנייה ובלי תלויות. מתג השפה מחליף את הטקסט בין עברית לאנגלית. בעברית כיוון העמוד הוא מימין לשמאל.
+## What it shows
 
-## מה מופיע בעמוד
+- **Hero.** An opening line about automation tools for operations, naming a 12-camera laser-tag highlights system and the Bowling 7 shift-scheduling tool. From the hero you can go to the work, download the CV as a PDF, or open the public GitHub profile.
+- **About.** The build times listed on the page, and team management. The counts on the page: 3 systems in use, 3 personal tools, 1 in development, about 3,000 players a month at the venue (about 250 groups), and a team of 20.
+- **Work.**
+  - **Systems in use:** automated laser-tag highlights, shift scheduling for Bowling 7, and SMS arrival confirmation for Laser City in Beer Sheva.
+  - **Personal tools:** StockTalk, VoicePlan, and Chad Trading.
+  - **In development, pending approval:** Pivotly.
+- **Skills.** Tools and languages, with a GitHub link beside them.
+- **Contact.** A line about looking for a student role, the CV download, and a GitHub link. The download link is also in the footer.
 
-- **פתיח.** משפט על כלי אוטומציה לתפעול, עם מערכת ההיילייטס ללייזר טאג מ-12 מצלמות ועם כלי סידור המשמרות של באולינג 7. מהפתיח אפשר לעבור לעבודות, להוריד את קורות החיים כ-PDF, או לפתוח את פרופיל GitHub הציבורי.
-- **אודות.** זמני הבנייה שרשומים בעמוד, וניהול צוות. הספירות שבעמוד: 3 מערכות בשימוש, 3 כלים אישיים, 1 בפיתוח, כ-3,000 שחקנים בחודש במקום (כ-250 קבוצות), וצוות של 20.
-- **עבודות.**
-  - **מערכות בשימוש:** היילייטס אוטומטיים ללייזר טאג, סידור משמרות לבאולינג 7, ואישור הגעה ב-SMS ללייזר סיטי בבאר שבע.
-  - **כלים אישיים:** StockTalk, VoicePlan וצ'אד טריידינג.
-  - **בפיתוח, ממתין לאישור:** Pivotly.
-- **כישורים.** כלים ושפות, ולידם קישור ל-GitHub.
-- **יצירת קשר.** שורה על חיפוש משרת סטודנט, הורדת קורות החיים, וקישור ל-GitHub. קישור ההורדה מופיע גם בתחתית העמוד.
+## How it is built
 
-## איך זה בנוי
+The repository is a static site:
 
-המאגר הוא אתר סטטי:
+- HTML, CSS, and JavaScript live in `index.html`. There is no framework and no package manager.
+- Images, videos, and the CV file are in `assets`.
+- The site is published on Vercel. The repository has no separate deploy config file.
 
-- HTML, CSS ו-JavaScript בתוך `index.html`. אין מסגרת ואין מנהל חבילות.
-- תמונות, סרטונים וקובץ קורות החיים נמצאים בתיקייה `assets`.
-- האתר מפורסם ב-Vercel. במאגר אין קובץ הגדרות נפרד לפריסה.
+## View it
 
-## צפייה
+[Open the site](https://portfolio-eight-eta-mb6gm0vtxd.vercel.app/)
 
-[לפתוח את האתר](https://portfolio-eight-eta-mb6gm0vtxd.vercel.app/)
+## Run locally
 
-## הרצה מקומית
+Clone the repository, then either:
 
-לשכפל את המאגר, ואז אחת משתי דרכים:
+1. Open `index.html` in a browser.
+2. From the repository folder, run a static server, for example `python3 -m http.server`, and open `http://localhost:8000`.
 
-1. לפתוח את `index.html` בדפדפן.
-2. מתוך תיקיית המאגר להריץ שרת סטטי, למשל `python3 -m http.server`, ולפתוח את `http://localhost:8000`.
+The local server is the easier way to load videos and files from relative paths.
 
-השרת המקומי נוח יותר כשטוענים סרטונים וקבצים בנתיב יחסי.
-
-## מבנה הקבצים
-
-<div dir="ltr">
+## File structure
 
 ```text
-index.html                   האתר כולו: סימון, עיצוב ותסריט
-assets/Liav_Sulimani_CV.pdf  קורות חיים להורדה
-assets/                      תמונות וסרטונים של העבודות
-README.md                    הקובץ הזה
+index.html                   the whole site: markup, styles, and script
+assets/Liav_Sulimani_CV.pdf  CV download
+assets/                      images and videos for the work
+README.md                    this file
 ```
-
-</div>
-
-</div>
