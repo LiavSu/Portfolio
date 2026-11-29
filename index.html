@@ -54,13 +54,13 @@
   .pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--teal);
     color:var(--teal-d);font-weight:700;font-size:13px;padding:7px 14px;border-radius:30px;box-shadow:var(--sh)}
   .pill .live{width:9px;height:9px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 4px rgba(255,122,47,.25)}
-  h1{font-size:clamp(38px,7vw,68px);line-height:1.02;font-weight:900;letter-spacing:-1.5px;margin:20px 0 18px;max-width:14ch}
+  h1{font-size:clamp(34px,5.6vw,56px);line-height:1.05;font-weight:900;letter-spacing:-1.2px;margin:20px 0 18px;max-width:16ch}
   h1 .hl{background:linear-gradient(120deg,var(--orange),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .lead{color:var(--muted);font-size:clamp(17px,2.3vw,21px);max-width:600px;font-weight:500}
+  .lead{color:var(--muted);font-size:clamp(17px,2.2vw,20px);max-width:680px;font-weight:500}
   .cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap}
   .btn{padding:14px 26px;border-radius:34px;font-weight:800;font-size:15px;transition:transform .15s,box-shadow .2s;display:inline-flex;align-items:center;gap:8px}
-  .btn.primary{background:var(--orange);color:#fff;box-shadow:0 14px 30px -10px rgba(255,122,47,.7)}
-  .btn.primary:hover{transform:translateY(-3px);background:var(--orange-d)}
+  .btn.primary{background:var(--orange);color:var(--ink);box-shadow:0 14px 30px -10px rgba(255,122,47,.7)}
+  .btn.primary:hover{transform:translateY(-3px);background:var(--orange-d);color:var(--ink)}
   .btn.ghost{background:#fff;border:2px solid var(--ink);color:var(--ink)}
   .btn.ghost:hover{transform:translateY(-3px);background:var(--ink);color:#fff}
 
@@ -110,7 +110,7 @@
   /* slideshow arrows */
   .m-phone .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;
     width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
-    background:var(--orange);color:#fff;font-size:24px;font-weight:900;line-height:1;
+    background:var(--orange);color:var(--ink);font-size:24px;font-weight:900;line-height:1;
     display:flex;align-items:center;justify-content:center;box-shadow:var(--sh);transition:.15s}
   .m-phone .nav:hover{background:var(--orange-d);transform:translateY(-50%) scale(1.08)}
   .m-phone .nav.prev{left:-18px}
@@ -122,7 +122,7 @@
   .unmute{position:absolute;bottom:14px;right:14px;z-index:4;border:none;cursor:pointer;
     background:var(--ink);color:#fff;font-weight:800;font-size:13px;padding:9px 15px;border-radius:30px;
     box-shadow:var(--sh);transition:.18s}
-  .unmute:hover{background:var(--orange)}
+  .unmute:hover{background:var(--orange);color:var(--ink)}
   .unmute.hide{display:none}
   html[dir="rtl"] .unmute{right:auto;left:14px}
   /* education card */
@@ -132,11 +132,15 @@
   .edu-card p{color:var(--muted);font-weight:500;font-size:15px;margin-bottom:12px;max-width:760px}
   .badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-weight:800;
     border-radius:30px;padding:5px 14px;font-size:12px;box-shadow:var(--sh)}
-  .badge.live{color:#fff;background:var(--orange)}
+  .badge.live{color:var(--ink);background:var(--orange)}
   .badge.dev{color:#fff;background:var(--teal-d)}
   .proj h3{font-size:25px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
   .proj .role{color:var(--teal-d);font-size:14px;font-weight:800;margin-bottom:10px}
   .proj .outcome{color:var(--ink);font-size:15.5px;font-weight:700;line-height:1.45;margin-bottom:10px}
+  .depth{list-style:none;margin:0 0 14px;display:flex;flex-direction:column;gap:8px}
+  .depth li{color:var(--muted);font-size:15.5px;font-weight:500}
+  .depth b{color:var(--ink);font-weight:800;margin-inline-end:6px}
+  .proj.compact p{margin-bottom:12px}
   .proj p{color:var(--muted);font-size:15.5px;margin-bottom:16px;font-weight:500}
   .proj p.shows{color:#73818c;font-size:13.5px;font-weight:500;line-height:1.55;margin-top:-6px}
   .proj p.shows b{font-weight:700;color:var(--muted)}
@@ -212,9 +216,9 @@
 <header>
   <div class="blob b1"></div><div class="blob b2"></div>
   <div class="wrap">
-    <span class="pill"><span class="live"></span><span data-en="Currently shipping a revenue-generating product" data-he="כרגע משיק מוצר שמניב הכנסה">Currently shipping a revenue-generating product</span></span>
-    <h1 data-en="I turn real problems into <span class='hl'>systems that ship</span>." data-he="אני הופך בעיות אמיתיות ל<span class='hl'>מערכות שעובדות</span>.">I turn real problems into <span class="hl">systems that ship</span>.</h1>
-    <p class="lead" data-en="Economics &amp; Management student who designs and builds AI &amp; automation end-to-end — alone, fast, and in production. Not demos. Working products people pay for." data-he="סטודנט לכלכלה וניהול שמתכנן ובונה מערכות AI ואוטומציה מקצה לקצה — לבד, מהר, ובאוויר. לא דמואים. מוצרים אמיתיים שאנשים משלמים עליהם.">Economics &amp; Management student who designs and builds AI &amp; automation end-to-end — alone, fast, and in production. Not demos. Working products people pay for.</p>
+    <span class="pill"><span class="live"></span><span data-en="Laser-tag highlights are in use" data-he="היילייטס של לייזר טאג בשימוש">Laser-tag highlights are in use</span></span>
+    <h1 data-en="I build automation tools for real operations." data-he="אני בונה כלי אוטומציה לתפעול אמיתי.">I build automation tools for real operations.</h1>
+    <p class="lead" data-en="My projects include a 12-camera laser-tag highlights system and a staff scheduling tool for Bowling 7. I'm an Economics &amp; Management student looking for a part-time role in automation, AI, or product." data-he="הפרויקטים שלי כוללים מערכת היילייטס ללייזר טאג מ-12 מצלמות וכלי לסידור משמרות לבאולינג 7. אני סטודנט לכלכלה וניהול ומחפש משרה חלקית באוטומציה, AI או פרודקט.">My projects include a 12-camera laser-tag highlights system and a staff scheduling tool for Bowling 7. I'm an Economics &amp; Management student looking for a part-time role in automation, AI, or product.</p>
     <div class="cta">
       <a class="btn primary" href="#work" data-en="See what I built →" data-he="מה בניתי →">See what I built →</a>
       <a class="btn ghost" href="mailto:sanliav7@gmail.com" data-en="Email me" data-he="כתבו לי">Email me</a>
@@ -229,10 +233,12 @@
 
 <section id="about" class="about"><div class="wrap">
   <div class="kicker" data-en="About" data-he="אודות">About</div>
-  <h2 data-en="Business brain. Builder's hands. Fast." data-he="ראש עסקי. ידיים של בונה. מהיר.">Business brain. Builder's hands. Fast.</h2>
-  <p data-en="I don't stop at an idea — I design the whole system and put it in front of real users. I pick whatever model or API does the job best (Claude, Gemini, Grok, Groq) and wire in fallbacks so nothing breaks. Speed is the point: a full computer-vision highlights product in one month, a fintech terminal in three days, a voice-planner in two. On top of building, I've managed a team of 20 since 2021." data-he="אני לא נעצר ברעיון — מתכנן את כל המערכת ושם אותה מול משתמשים אמיתיים. בוחר את המודל או ה-API שעושה את העבודה הכי טוב (Claude, Gemini, Grok, Groq) ומוסיף גיבוי כדי ששום דבר לא ייפול. המהירות היא העיקר: מוצר היילייטס בראיית מחשב תוך חודש, טרמינל פינטק תוך 3 ימים, מתכנן קולי תוך יומיים. ובמקביל אני מנהל צוות של 20 עובדים מאז 2021.">I don't stop at an idea — I design the whole system and put it in front of real users. I pick whatever model or API does the job best (Claude, Gemini, Grok, Groq) and wire in fallbacks so nothing breaks. Speed is the point: a full computer-vision highlights product in one month, a fintech terminal in three days, a voice-planner in two. On top of building, I've managed a team of 20 since 2021.</p>
+  <h2 data-en="What the work shows." data-he="מה העבודה מראה.">What the work shows.</h2>
+  <p data-en="I put systems in front of real users. I use Claude, Gemini, Grok, or Groq, and I add a fallback. A highlights product took one month, a portfolio terminal three days, and a voice planner two days. I've managed a team of 20 since 2021." data-he="אני שם מערכות מול משתמשים אמיתיים. אני משתמש ב-Claude, Gemini, Grok או Groq, ומוסיף גיבוי. מוצר היילייטס לקח חודש, טרמינל תיק שלושה ימים, ומתכנן קולי יומיים. אני מנהל צוות של 20 עובדים מאז 2021.">I put systems in front of real users. I use Claude, Gemini, Grok, or Groq, and I add a fallback. A highlights product took one month, a portfolio terminal three days, and a voice planner two days. I've managed a team of 20 since 2021.</p>
   <div class="stats">
-    <div class="stat"><div class="n">6</div><div class="l" data-en="Full products shipped solo" data-he="מוצרים שלמים שהושקו לבד">Full products shipped solo</div></div>
+    <div class="stat"><div class="n">3</div><div class="l" data-en="Systems in use" data-he="מערכות בשימוש">Systems in use</div></div>
+    <div class="stat"><div class="n">3</div><div class="l" data-en="Personal tools" data-he="כלים אישיים">Personal tools</div></div>
+    <div class="stat"><div class="n">1</div><div class="l" data-en="In development" data-he="בפיתוח">In development</div></div>
     <div class="stat"><div class="n">~3,000</div><div class="l" data-en="Monthly players my live product reaches" data-he="שחקנים בחודש שהמוצר החי מגיע אליהם">Monthly players my live product reaches</div></div>
     <div class="stat"><div class="n">20</div><div class="l" data-en="People I've led as shift manager since 2021" data-he="עובדים שאני מנהל כאחמ״ש מאז 2021">People I've led as shift manager since 2021</div></div>
   </div>
@@ -242,21 +248,45 @@
   <div class="kicker" data-en="Selected work" data-he="עבודות נבחרות">Selected work</div>
   <div class="group">
     <div class="kicker" data-en="At the venue" data-he="במקום">At the venue</div>
-    <h2 data-en="Business · making money" data-he="עסקי · מניב הכנסה">Business · making money</h2>
-    <p class="intro" data-en="Three systems running on site: highlight reels that sell, SMS confirmations for Laser City in Beer Sheva, and shift scheduling for Bowling 7." data-he="שלוש מערכות שרצות במקום: היילייטס שנמכרים, אישורי SMS ללייזר סיטי בבאר שבע, וסידור משמרות לבאולינג 7.">Three systems running on site: highlight reels that sell, SMS confirmations for Laser City in Beer Sheva, and shift scheduling for Bowling 7.</p>
+    <h2 data-en="Systems in use" data-he="מערכות בשימוש">Systems in use</h2>
+    <p class="intro" data-en="Highlight reels, SMS arrival confirmation at Laser City in Beer Sheva, and shift scheduling at Bowling 7." data-he="היילייטס, אישור הגעה ב-SMS בלייזר סיטי בבאר שבע, וסידור משמרות באולינג 7.">Highlight reels, SMS arrival confirmation at Laser City in Beer Sheva, and shift scheduling at Bowling 7.</p>
     <div class="cards">
 <div class="proj">
     <div class="media m-video m-orange">
-      <span class="badge live" data-en="LIVE · MAKING MONEY" data-he="חי · מניב הכנסה">LIVE · MAKING MONEY</span>
-      <video id="laserVid" src="./assets/laser-demo.mp4" autoplay loop muted playsinline controls></video>
+      <span class="badge live" data-en="IN USE" data-he="בשימוש">IN USE</span>
+      <video id="laserVid" src="./assets/laser-demo.mp4" poster="./assets/laser-demo-poster.jpg" muted playsinline controls preload="metadata"></video>
       <button class="unmute" id="unmuteBtn" data-en="🔊 Tap for sound" data-he="🔊 הקש לקול">🔊 Tap for sound</button>
     </div>
     <div>
       <h3 data-en="Automated Highlights — Laser Tag" data-he="היילייטס אוטומטיים — לייזר טאג">Automated Highlights — Laser Tag</h3>
-      <div class="role" data-en="Solo · built in 1 month · revenue-generating" data-he="עצמאי · נבנה תוך חודש · מניב הכנסה">Solo · built in 1 month · revenue-generating</div>
-      <p class="outcome" data-en="Players left without a reel, so 12 cameras now auto-cut a branded highlight and email the download — and the product makes money." data-he="שחקנים נשארו בלי סרטון, אז 12 מצלמות חותכות עכשיו היילייט ממותג ושולחות את הלינק — והמוצר מניב הכנסה.">Players left without a reel, so 12 cameras now auto-cut a branded highlight and email the download — and the product makes money.</p>
-      <p data-en="A pure-algorithm computer-vision engine (no AI) reads 12 live cameras, detects motion spikes, suit hit-flashes and laser fire, and scores every clip with a JSON “drama rating.” It auto-cuts a 2–5 min branded reel per game — intro, watermark, music — and emails a download link + QR. Role-based web app for staff and managers." data-he="מנוע ראיית מחשב אלגוריתמי לגמרי (ללא AI) שקורא 12 מצלמות לייב, מזהה קפיצות תנועה, הבזקי פגיעה ויריות לייזר, ומדרג כל קליפ ב״ציון דרמה״ (JSON). חותך אוטומטית סרטון ממותג של 2–5 דקות לכל משחק — פתיח, סימן מים, מוסיקה — ושולח לינק הורדה + ברקוד. אתר עם הרשאות לעובדים ולמנהלים.">A pure-algorithm computer-vision engine (no AI) reads 12 live cameras, detects motion spikes, suit hit-flashes and laser fire, and scores every clip with a JSON “drama rating.” It auto-cuts a 2–5 min branded reel per game — intro, watermark, music — and emails a download link + QR. Role-based web app for staff and managers.</p>
+      <div class="role" data-en="Built in 1 month · revenue-generating" data-he="נבנה תוך חודש · מניב הכנסה">Built in 1 month · revenue-generating</div>
+      <ul class="depth">
+        <li><b data-en="Before" data-he="לפני">Before</b><span data-en="A game ended with no highlight reel." data-he="משחק נגמר בלי סרטון היילייט.">A game ended with no highlight reel.</span></li>
+        <li><b data-en="Built" data-he="נבנה">Built</b><span data-en="A pure-algorithm engine, with no AI, reads 12 live cameras for motion, suit hits, and laser fire. Each clip gets a JSON drama rating, then a 2–5 minute branded reel — intro, watermark, music — is cut and emailed with a download link and QR." data-he="מנוע אלגוריתמי, בלי AI, קורא 12 מצלמות לייב לתנועה, פגיעות בחליפה וירי לייזר. לכל קליפ ציון דרמה ב-JSON, ואז נחתך סרטון ממותג של 2–5 דקות — פתיח, סימן מים, מוסיקה — ונשלח במייל עם לינק הורדה וברקוד.">A pure-algorithm engine, with no AI, reads 12 live cameras for motion, suit hits, and laser fire. Each clip gets a JSON drama rating, then a 2–5 minute branded reel — intro, watermark, music — is cut and emailed with a download link and QR.</span></li>
+        <li><b data-en="Changed" data-he="מה השתנה">Changed</b><span data-en="Staff and managers use a role-based web app, and the reel is produced for each game. The product is in use and brings in revenue." data-he="עובדים ומנהלים משתמשים באתר עם הרשאות, והסרטון מופק לכל משחק. המוצר בשימוש ומניב הכנסה.">Staff and managers use a role-based web app, and the reel is produced for each game. The product is in use and brings in revenue.</span></li>
+      </ul>
       <div class="tags"><span class="tag">Python</span><span class="tag">Computer Vision</span><span class="tag">SQLite</span><span class="tag">Cloudflare Tunnel</span></div>
+    </div>
+  </div>
+
+  
+<div class="proj">
+    <div class="media m-phone m-orange">
+      <span class="badge" data-en="BOWLING 7" data-he="באולינג 7">BOWLING 7</span>
+      <img id="shShot" src="./assets/shifts-1.jpg" alt="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff" data-imgs="./assets/shifts-1.jpg,./assets/shifts-2.jpg,./assets/shifts-3.jpg" data-alts="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff|Large buttons to download the shift Excel, download availability, and build the week's schedule, built for older staff|Employee list with large role labels and edit controls, names blurred, built for older staff" data-alts-he="מסך הבית לניהול משמרות שבועי, עם כפתורים גדולים ליצירת הטופס ולהורדת סידור האקסל, שנבנה לצוות מבוגר|כפתורים גדולים להורדת סידור האקסל, להורדת הזמינות ולבניית הסידור, שנבנו לצוות מבוגר|רשימת עובדים עם תוויות תפקיד גדולות וכפתורי עריכה, השמות מטושטשים, שנבנתה לצוות מבוגר">
+      <button class="nav prev" aria-label="Previous">&#8249;</button>
+      <button class="nav next" aria-label="Next">&#8250;</button>
+      <div class="dots" data-dots></div>
+    </div>
+    <div>
+      <h3 data-en="Shift Scheduling — Bowling 7" data-he="סידור משמרות — באולינג 7">Shift Scheduling — Bowling 7</h3>
+      <div class="role" data-en="Bowling 7 · built for older staff" data-he="באולינג 7 · נבנה לצוות מבוגר">Bowling 7 · built for older staff</div>
+      <ul class="depth">
+        <li><b data-en="Before" data-he="לפני">Before</b><span data-en="The weekly roster across six roles was written by hand." data-he="הסידור השבועי על פני שישה תפקידים נכתב ידנית.">The weekly roster across six roles was written by hand.</span></li>
+        <li><b data-en="Built" data-he="נבנה">Built</b><span data-en="Staff submit availability and role preferences for six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — in a Google Form. The app builds the week's shifts. The screen uses larger type for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop." data-he="הצוות מגיש זמינות והעדפות לשישה תפקידים — דלפק, קפיטריה, מטבח, לייזר, מלצר ופיקולו — בטופס גוגל. המערכת בונה את משמרות השבוע. המסך משתמש בטקסט גדול יותר לגיל 65 ומעלה, בניגודיות גבוהה ובכפתורים עם אייקונים גדולים, בלי גרירה ושחרור.">Staff submit availability and role preferences for six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — in a Google Form. The app builds the week's shifts. The screen uses larger type for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop.</span></li>
+        <li><b data-en="Changed" data-he="מה השתנה">Changed</b><span data-en="The schedule comes from those answers instead of being rewritten by hand, on a screen made for older staff." data-he="הסידור נוצר מהתשובות במקום להיכתב מחדש ביד, על מסך שנבנה לצוות מבוגר.">The schedule comes from those answers instead of being rewritten by hand, on a screen made for older staff.</span></li>
+      </ul>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">Google Forms</span><span class="tag">Supabase</span><span class="tag">Make</span></div>
     </div>
   </div>
 
@@ -283,31 +313,12 @@
   </div>
 
   
-<div class="proj">
-    <div class="media m-phone m-orange">
-      <span class="badge" data-en="BOWLING 7" data-he="באולינג 7">BOWLING 7</span>
-      <img id="shShot" src="./assets/shifts-1.jpg" alt="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff" data-imgs="./assets/shifts-1.jpg,./assets/shifts-2.jpg,./assets/shifts-3.jpg" data-alts="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff|Large buttons to download the shift Excel, download availability, and build the week's schedule, built for older staff|Employee list with large role labels and edit controls, names blurred, built for older staff" data-alts-he="מסך הבית לניהול משמרות שבועי, עם כפתורים גדולים ליצירת הטופס ולהורדת סידור האקסל, שנבנה לצוות מבוגר|כפתורים גדולים להורדת סידור האקסל, להורדת הזמינות ולבניית הסידור, שנבנו לצוות מבוגר|רשימת עובדים עם תוויות תפקיד גדולות וכפתורי עריכה, השמות מטושטשים, שנבנתה לצוות מבוגר">
-      <button class="nav prev" aria-label="Previous">&#8249;</button>
-      <button class="nav next" aria-label="Next">&#8250;</button>
-      <div class="dots" data-dots></div>
-    </div>
-    <div>
-      <h3 data-en="Shift Scheduling — Bowling 7" data-he="סידור משמרות — באולינג 7">Shift Scheduling — Bowling 7</h3>
-      <div class="role" data-en="Bowling 7 · built for older staff" data-he="באולינג 7 · נבנה לצוות מבוגר">Bowling 7 · built for older staff</div>
-      <p class="outcome" data-en="The weekly roster was rebuilt by hand across six roles, so staff now submit availability and the app builds the shifts on a screen made for older staff." data-he="הסידור השבועי נבנה ידנית על פני שישה תפקידים, אז הצוות מגיש זמינות והמערכת בונה את המשמרות על מסך שנבנה לצוות מבוגר.">The weekly roster was rebuilt by hand across six roles, so staff now submit availability and the app builds the shifts on a screen made for older staff.</p>
-      <p data-en="Coordinates six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — around what people can actually work. Staff submit availability and role preferences in a Google Form, and the app builds the week's shifts from those answers. The screen is made for older employees: type sized for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop." data-he="מתאם שישה תפקידים — דלפק, קפיטריה, מטבח, לייזר, מלצר ופיקולו — לפי מה שאנשים באמת יכולים לעבוד. הצוות מגיש זמינות והעדפות תפקיד בטופס גוגל, והמערכת בונה מהתשובות את סידור השבוע. המסך נבנה לעובדים מבוגרים: טקסט בגודל לגיל 65 ומעלה, ניגודיות גבוהה, וכפתורים עם אייקונים גדולים, בלי גרירה ושחרור.">Coordinates six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — around what people can actually work. Staff submit availability and role preferences in a Google Form, and the app builds the week's shifts from those answers. The screen is made for older employees: type sized for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop.</p>
-      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; coordinating a multi-role team without rebuilding the roster by hand, on a screen older staff can actually use." data-he="&lt;b&gt;מה זה מראה:&lt;/b&gt; תיאום צוות מרובה-תפקידים בלי לבנות את הסידור ידנית, על מסך שצוות מבוגר באמת יכול להשתמש בו."><b>What it shows:</b> coordinating a multi-role team without rebuilding the roster by hand, on a screen older staff can actually use.</p>
-      <div class="tags"><span class="tag">Next.js</span><span class="tag">Google Forms</span><span class="tag">Supabase</span><span class="tag">Make</span></div>
-    </div>
-  </div>
-
-  
     </div>
   </div>
   <div class="group">
-    <div class="kicker" data-en="Also shipping" data-he="גם באוויר">Also shipping</div>
-    <h2 data-en="Other projects" data-he="פרויקטים נוספים">Other projects</h2>
-    <p class="intro" data-en="Built solo, outside the venue: a portfolio tracker, a voice planner, and a markets-education brand." data-he="נבנו לבד, מחוץ למקום: מעקב תיק, מתכנן קולי, ומותג ללימוד שווקים.">Built solo, outside the venue: a portfolio tracker, a voice planner, and a markets-education brand.</p>
+    <div class="kicker" data-en="Outside the venue" data-he="מחוץ למקום">Outside the venue</div>
+    <h2 data-en="Personal tools" data-he="כלים אישיים">Personal tools</h2>
+    <p class="intro" data-en="StockTalk, VoicePlan, and Chad Trading." data-he="StockTalk, VoicePlan וצ'אד טריידינג.">StockTalk, VoicePlan, and Chad Trading.</p>
     <div class="cards">
 <div class="proj">
     <div class="media m-phone m-teal">
@@ -318,11 +329,9 @@
       <div class="dots" data-dots></div>
     </div>
     <div>
-      <h3>StockTalk</h3>
-      <div class="role" data-en="Solo · built in 3 days · portfolio tracking &amp; information workflow" data-he="עצמאי · נבנה ב-3 ימים · טרמינל פיננסי ומעקב תיק">Solo · built in 3 days · portfolio tracking &amp; information workflow</div>
-      <p class="outcome" data-en="Portfolio updates were typed in by hand, so a brokerage screenshot now becomes a live tracker with prices, news, and a chart plan." data-he="עדכוני התיק הוקלדו ידנית, אז צילום מסך מבית ההשקעות הופך עכשיו למעקב חי עם מחירים, חדשות ותוכנית לגרף.">Portfolio updates were typed in by hand, so a brokerage screenshot now becomes a live tracker with prices, news, and a chart plan.</p>
-      <p data-en="Replaces manual portfolio bookkeeping with an automated workflow. Upload a screenshot from any brokerage and the system extracts holdings, quantities and entry prices into a live, structured tracker, with no manual data entry. It consolidates three information streams into one view: live prices and news from Finnhub, X news summarized twice a day on a schedule (Grok + Make), and a cross-source digest from Gemini that flags only the tickers you hold. For a chart you upload, the Claude API drafts a structured entry, stop and exit plan." data-he="מעלים צילום מכל בית השקעות והמערכת בונה תיק חי — אחזקות, כמויות, מחירי כניסה. מחירים וחדשות בזמן אמת מ-Finnhub, חדשות מ-X מסוכמות דרך Grok + Make פעמיים ביום, וסיכום AI חוצה-מקורות מ-Gemini שמדגיש את המניות שלך. מעלים גרף ו-Claude API מחזיר אסטרטגיית כניסה / סטופ / יציאה.">Replaces manual portfolio bookkeeping with an automated workflow. Upload a screenshot from any brokerage and the system extracts holdings, quantities and entry prices into a live, structured tracker, with no manual data entry. It consolidates three information streams into one view: live prices and news from Finnhub, X news summarized twice a day on a schedule (Grok + Make), and a cross-source digest from Gemini that flags only the tickers you hold. For a chart you upload, the Claude API drafts a structured entry, stop and exit plan.</p>
-      <p class="shows keep-en" data-en="&lt;b&gt;What it shows:&lt;/b&gt; turning scattered, unstructured inputs into one accurate, up-to-date tracker, with scheduled updates and multiple AI models each used for a specific job."><b>What it shows:</b> turning scattered, unstructured inputs into one accurate, up-to-date tracker, with scheduled updates and multiple AI models each used for a specific job.</p>
+      <h3 data-en="StockTalk" data-he="StockTalk · מעקב תיק">StockTalk</h3>
+      <div class="role" data-en="Built in 3 days · portfolio tracking" data-he="נבנה ב-3 ימים · מעקב תיק">Built in 3 days · portfolio tracking</div>
+      <p class="outcome" data-en="Holdings were typed in by hand. A brokerage screenshot now fills quantities and entry prices. Three streams sit in one view: live prices and news, X summarized twice a day, and a chart plan." data-he="אחזקות הוקלדו ידנית. צילום מסך מבית השקעות ממלא עכשיו כמויות ומחירי כניסה. שלושה זרמים במסך אחד: מחירים וחדשות בזמן אמת, סיכום X פעמיים ביום, ותוכנית לגרף.">Holdings were typed in by hand. A brokerage screenshot now fills quantities and entry prices. Three streams sit in one view: live prices and news, X summarized twice a day, and a chart plan.</p>
       <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Finnhub</span><span class="tag">Claude API</span></div>
     </div>
   </div>
@@ -334,11 +343,9 @@
       <img src="./assets/voiceplan.jpeg" alt="VoicePlan daily briefing with recommended tasks and a voice recorder">
     </div>
     <div>
-      <h3>VoicePlan</h3>
-      <div class="role" data-en="Solo · built in 2 days · voice-to-task coordination tool" data-he="עצמאי · נבנה ביומיים · מתכנן משימות מקול">Solo · built in 2 days · voice-to-task coordination tool</div>
-      <p class="outcome" data-en="Loose requests were easy to miss, so a voice memo now becomes prioritized calendar tasks with conflicts flagged, and the family uses it every day." data-he="בקשות מפוזרות היה קל לפספס, אז תזכיר קולי הופך עכשיו למשימות מתועדפות ביומן עם סימון התנגשויות, והמשפחה משתמשת בזה כל יום.">Loose requests were easy to miss, so a voice memo now becomes prioritized calendar tasks with conflicts flagged, and the family uses it every day.</p>
-      <p data-en="Turns loose requests into an organized, tracked plan. Record a voice memo and ElevenLabs transcribes it, Gemini breaks it into prioritized tasks, and they sync straight to Google Calendar. The system flags scheduling conflicts, finds tasks that can run in parallel, and sends a daily schedule summary with practical next steps. My family uses it every day to coordinate." data-he="מקליטים הודעה; ElevenLabs מתמלל, Gemini מפרק למשימות מתועדפות, והכל מסתנכרן ליומן גוגל. מזהה כפילויות, מקביל מה שאפשר, ושולח סיכום לוז יומי עם טיפים מעשיים. בשימוש יומיומי של המשפחה שלי.">Turns loose requests into an organized, tracked plan. Record a voice memo and ElevenLabs transcribes it, Gemini breaks it into prioritized tasks, and they sync straight to Google Calendar. The system flags scheduling conflicts, finds tasks that can run in parallel, and sends a daily schedule summary with practical next steps. My family uses it every day to coordinate.</p>
-      <p class="shows keep-en" data-en="&lt;b&gt;What it shows:&lt;/b&gt; capturing requests, keeping deadlines and priorities visible, and catching conflicts before they become problems. It's the same tracking and follow-up discipline as day-to-day operations work."><b>What it shows:</b> capturing requests, keeping deadlines and priorities visible, and catching conflicts before they become problems. It's the same tracking and follow-up discipline as day-to-day operations work.</p>
+      <h3 data-en="VoicePlan" data-he="VoicePlan · מתכנן קולי">VoicePlan</h3>
+      <div class="role" data-en="Built in 2 days · voice to tasks" data-he="נבנה ביומיים · מקול למשימות">Built in 2 days · voice to tasks</div>
+      <p class="outcome" data-en="Requests were easy to lose. A voice memo is now transcribed, split into tasks, and synced to Google Calendar, with conflicts flagged. My family uses it every day." data-he="בקשות היה קל לאבד. תזכיר קולי מתומלל עכשיו, מתפרק למשימות ונכנס ליומן גוגל, עם סימון התנגשויות. המשפחה שלי משתמשת בזה כל יום.">Requests were easy to lose. A voice memo is now transcribed, split into tasks, and synced to Google Calendar, with conflicts flagged. My family uses it every day.</p>
       <div class="tags"><span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">ElevenLabs</span><span class="tag">Gemini</span><span class="tag">Google Calendar</span></div>
     </div>
   </div>
@@ -351,9 +358,7 @@
     <div>
       <h3 data-en="Chad Trading" data-he="צ'אד טריידינג">Chad Trading</h3>
       <div class="role" data-en="Public markets-education brand · live since Nov 2026 · powered by Grok Bot" data-he="מותג ציבורי ללימוד שווקים · באוויר מנובמבר 2026 · מופעל על ידי Grok Bot">Public markets-education brand · live since Nov 2026 · powered by Grok Bot</div>
-      <p class="outcome" data-en="Market news was scattered, so a labelled AI presenter now publishes a checked morning and evening video every day, inside a credit cap." data-he="חדשות השוק היו מפוזרות, אז מגיש AI מסומן מפרסם עכשיו סרטון בוקר וערב שנבדק, בכל יום, בתוך תקרת קרדיט.">Market news was scattered, so a labelled AI presenter now publishes a checked morning and evening video every day, inside a credit cap.</p>
-      <p data-en="An AI presenter, clearly labelled as AI and carrying a not-financial-advice disclaimer, explains the day's market news with a short practical takeaway in fast-cut vertical videos. Liav set it up and oversees a fully autonomous multi-agent team powered by Grok Bot. Twice a day, a news-scout agent researches and ranks 3–5 headlines with sources. A studio agent writes the script and creative direction, clips are generated with Google Flow (Veo), and an independent QA agent fact-checks every number against its sources and checks format and character consistency, dropping a failed clip or holding the video. Publishing is scheduled through Metricool, every post is checked live on each network, and a daily credit budget cap keeps the run from overspending. It publishes a morning video and an evening video every day, plus a weekly special." data-he="מגיש AI, שמסומן בבירור כ-AI ועם הסתייגות שזה אינו ייעוץ השקעות, מסביר את חדשות השוק של היום עם לקח מעשי קצר בסרטונים אנכיים בקצב מהיר. ליאב הקים ומפקח על צוות סוכנים אוטונומי לגמרי, מופעל על ידי Grok Bot. פעמיים ביום סוכן סקאוט חוקר ומדרג 3–5 כותרות עם מקורות. סוכן סטודיו כותב תסריט וכיוון קריאייטיב, הקליפים נוצרים ב-Google Flow (Veo), וסוכן בקרת איכות עצמאי בודק כל מספר מול המקורות וגם עקביות של פורמט ודמות — וזורק קליפ שנכשל או עוצר את הסרטון. הפרסום מתוזמן ב-Metricool, כל פוסט נבדק בשידור חי בכל רשת, ותקרת קרדיט יומית מונעת חריגה מהתקציב. בכל יום עולים סרטון בוקר וסרטון ערב, וגם פינה שבועית.">An AI presenter, clearly labelled as AI and carrying a not-financial-advice disclaimer, explains the day's market news with a short practical takeaway in fast-cut vertical videos. Liav set it up and oversees a fully autonomous multi-agent team powered by Grok Bot. Twice a day, a news-scout agent researches and ranks 3–5 headlines with sources. A studio agent writes the script and creative direction, clips are generated with Google Flow (Veo), and an independent QA agent fact-checks every number against its sources and checks format and character consistency, dropping a failed clip or holding the video. Publishing is scheduled through Metricool, every post is checked live on each network, and a daily credit budget cap keeps the run from overspending. It publishes a morning video and an evening video every day, plus a weekly special.</p>
-      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; a daily publishing operation where research, scripting, checks, and release stay on a schedule, with a person overseeing the system rather than cutting each video by hand." data-he="&lt;b&gt;מה זה מראה:&lt;/b&gt; תפעול פרסום יומי שבו מחקר, תסריט, בדיקה והעלאה נשארים על לוח זמנים, ואדם מפקח על המערכת במקום לערוך כל סרטון ידנית."><b>What it shows:</b> a daily publishing operation where research, scripting, checks, and release stay on a schedule, with a person overseeing the system rather than cutting each video by hand.</p>
+      <p class="outcome" data-en="Market news was scattered. A labelled AI presenter now publishes a checked morning and evening video every day, plus a weekly special, inside a credit cap." data-he="חדשות השוק היו מפוזרות. מגיש AI מסומן מפרסם עכשיו סרטון בוקר וערב שנבדק בכל יום, ועוד פינה שבועית, בתוך תקרת קרדיט.">Market news was scattered. A labelled AI presenter now publishes a checked morning and evening video every day, plus a weekly special, inside a credit cap.</p>
       <div class="links">
         <a href="https://www.tiktok.com/@chad_trading" target="_blank" rel="noopener noreferrer" data-en="TikTok profile" data-he="פרופיל טיקטוק">TikTok profile</a>
         <a href="https://www.instagram.com/chad.trading/" target="_blank" rel="noopener noreferrer" data-en="Instagram profile" data-he="פרופיל אינסטגרם">Instagram profile</a>
@@ -411,8 +416,8 @@
   <h2 data-en="What I build with" data-he="עם מה אני בונה">What I build with</h2>
   <div class="edu-card">
     <h4 data-en="Studying & specializing" data-he="לומד ומתמחה">Studying & specializing</h4>
-    <p data-en="B.A. Economics & Management, College of Management (2025–2028). I'm specializing in Capital Markets & Finance — leading to an Investment Advisor certificate — and in Data Analysis. Both certificates are expected on graduation in 2028." data-he="תואר ראשון בכלכלה וניהול, המכללה למנהל (2025–2028). מתמחה בשוק ההון ומימון — לקראת רישיון ייעוץ השקעות — ובניתוח נתונים (Data Analysis). שתי התעודות צפויות עם סיום התואר ב-2028.">B.A. Economics &amp; Management, College of Management (2025–2028). I'm specializing in Capital Markets &amp; Finance — leading to an Investment Advisor certificate — and in Data Analysis. Both certificates are expected on graduation in 2028.</p>
-    <div class="row"><span class="tag">Capital Markets &amp; Finance</span><span class="tag" data-en="Investment Advisor (cert.)" data-he="ייעוץ השקעות (רישיון)">Investment Advisor (cert.)</span><span class="tag">Data Analysis</span></div>
+    <p data-en="B.A. Economics &amp; Management, College of Management (2025–2028). I'm in the Capital Markets &amp; Finance track. An investment-advisor certificate is part of that track and is expected on graduation in 2028. I have not received that license. I'm also studying Data Analysis." data-he="תואר ראשון בכלכלה וניהול, המכללה למנהל (2025–2028). אני במסלול שוק ההון ומימון. תעודת ייעוץ השקעות היא חלק מהמסלול וצפויה עם סיום התואר ב-2028. את הרישיון הזה עוד לא קיבלתי. אני גם לומד ניתוח נתונים.">B.A. Economics &amp; Management, College of Management (2025–2028). I'm in the Capital Markets &amp; Finance track. An investment-advisor certificate is part of that track and is expected on graduation in 2028. I have not received that license. I'm also studying Data Analysis.</p>
+    <div class="row"><span class="tag">Capital Markets &amp; Finance</span><span class="tag" data-en="Advisor track, in progress" data-he="מסלול ייעוץ, בתהליך">Advisor track, in progress</span><span class="tag">Data Analysis</span></div>
   </div>
   <div class="skillgrid">
     <div class="skillcard"><h4 data-en="Programming" data-he="תכנות">Programming</h4><div class="row"><span class="tag">Python</span><span class="tag">JavaScript</span><span class="tag">Java</span><span class="tag">SQL</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
@@ -428,8 +433,6 @@
     <p data-en="Looking for a part-time student role in automation, AI, or product — somewhere I can build, integrate and ship. Open to startups." data-he="מחפש משרת סטודנט בתחום אוטומציה, AI או פרודקט — מקום שבו אבנה, אחבר ואשיק. פתוח לסטארטאפים.">Looking for a part-time student role in automation, AI, or product — somewhere I can build, integrate and ship. Open to startups.</p>
     <div class="cta">
       <a class="btn primary" href="mailto:sanliav7@gmail.com">sanliav7@gmail.com</a>
-      <a class="btn ghost" href="#" id="liLink" data-en="LinkedIn" data-he="לינקדאין">LinkedIn</a>
-      <a class="btn ghost" href="#" id="ghLink">GitHub</a>
     </div>
   </div></div>
 </div></section>
