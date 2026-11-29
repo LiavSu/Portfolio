@@ -131,6 +131,9 @@
   .proj h3{font-size:25px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
   .proj .role{color:var(--teal-d);font-size:14px;font-weight:800;margin-bottom:12px}
   .proj p{color:var(--muted);font-size:15.5px;margin-bottom:16px;font-weight:500}
+  .proj p.shows{color:#73818c;font-size:13.5px;font-weight:500;line-height:1.55;margin-top:-6px}
+  .proj p.shows b{font-weight:700;color:var(--muted)}
+  html[dir="rtl"] .proj p.shows{direction:ltr;text-align:right}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tag{font-size:12px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:5px 11px}
   @media(max-width:780px){.proj{grid-template-columns:1fr}.proj:nth-child(odd) .media{order:0}}
@@ -228,15 +231,16 @@
   <div class="proj">
     <div class="media m-phone m-teal">
       <span class="badge" data-en="BUILT IN 3 DAYS" data-he="נבנה ב-3 ימים">BUILT IN 3 DAYS</span>
-      <img id="stShot" src="./assets/stocktalk-1.jpeg" alt="StockTalk screens" data-imgs="./assets/stocktalk-1.jpeg,./assets/stocktalk-2.jpeg,./assets/stocktalk-3.jpeg,./assets/stocktalk-4.jpeg,./assets/stocktalk-5.jpeg">
+      <img id="stShot" src="./assets/stocktalk-1.jpeg" alt="StockTalk portfolio overview with total value, profit and loss, and open positions" data-imgs="./assets/stocktalk-1.jpeg,./assets/stocktalk-2.jpeg,./assets/stocktalk-3.jpeg,./assets/stocktalk-4.jpeg,./assets/stocktalk-5.jpeg" data-alts="StockTalk portfolio overview with total value, profit and loss, and open positions|StockTalk daily market briefing summarized by Grok, with live-feed highlights|StockTalk chart setups with entry, stop, and target levels for XLE and AAPL|StockTalk watchlist with live prices for TSLA, SPY, and QQQ|StockTalk side menu with dashboard, news, setups, watchlist, and journal">
       <button class="nav prev" aria-label="Previous">&#8249;</button>
       <button class="nav next" aria-label="Next">&#8250;</button>
       <div class="dots" data-dots></div>
     </div>
     <div>
       <h3>StockTalk</h3>
-      <div class="role" data-en="Solo · built in 3 days · financial terminal &amp; portfolio tracker" data-he="עצמאי · נבנה ב-3 ימים · טרמינל פיננסי ומעקב תיק">Solo · built in 3 days · financial terminal &amp; portfolio tracker</div>
-      <p data-en="Upload a screenshot from any brokerage and it builds a live portfolio — holdings, quantities, entry prices. Live prices &amp; news from Finnhub, X news summarized via Grok + Make twice a day, and a cross-source AI digest from Gemini that flags your own tickers. Drop in a chart and the Claude API returns an entry / stop / exit strategy." data-he="מעלים צילום מכל בית השקעות והמערכת בונה תיק חי — אחזקות, כמויות, מחירי כניסה. מחירים וחדשות בזמן אמת מ-Finnhub, חדשות מ-X מסוכמות דרך Grok + Make פעמיים ביום, וסיכום AI חוצה-מקורות מ-Gemini שמדגיש את המניות שלך. מעלים גרף ו-Claude API מחזיר אסטרטגיית כניסה / סטופ / יציאה.">Upload a screenshot from any brokerage and it builds a live portfolio — holdings, quantities, entry prices. Live prices &amp; news from Finnhub, X news summarized via Grok + Make twice a day, and a cross-source AI digest from Gemini that flags your own tickers. Drop in a chart and the Claude API returns an entry / stop / exit strategy.</p>
+      <div class="role" data-en="Solo · built in 3 days · portfolio tracking &amp; information workflow" data-he="עצמאי · נבנה ב-3 ימים · טרמינל פיננסי ומעקב תיק">Solo · built in 3 days · portfolio tracking &amp; information workflow</div>
+      <p data-en="Replaces manual portfolio bookkeeping with an automated workflow. Upload a screenshot from any brokerage and the system extracts holdings, quantities and entry prices into a live, structured tracker, with no manual data entry. It consolidates three information streams into one view: live prices and news from Finnhub, X news summarized twice a day on a schedule (Grok + Make), and a cross-source digest from Gemini that flags only the tickers you hold. For a chart you upload, the Claude API drafts a structured entry, stop and exit plan." data-he="מעלים צילום מכל בית השקעות והמערכת בונה תיק חי — אחזקות, כמויות, מחירי כניסה. מחירים וחדשות בזמן אמת מ-Finnhub, חדשות מ-X מסוכמות דרך Grok + Make פעמיים ביום, וסיכום AI חוצה-מקורות מ-Gemini שמדגיש את המניות שלך. מעלים גרף ו-Claude API מחזיר אסטרטגיית כניסה / סטופ / יציאה.">Replaces manual portfolio bookkeeping with an automated workflow. Upload a screenshot from any brokerage and the system extracts holdings, quantities and entry prices into a live, structured tracker, with no manual data entry. It consolidates three information streams into one view: live prices and news from Finnhub, X news summarized twice a day on a schedule (Grok + Make), and a cross-source digest from Gemini that flags only the tickers you hold. For a chart you upload, the Claude API drafts a structured entry, stop and exit plan.</p>
+      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; turning scattered, unstructured inputs into one accurate, up-to-date tracker, with scheduled updates and multiple AI models each used for a specific job."><b>What it shows:</b> turning scattered, unstructured inputs into one accurate, up-to-date tracker, with scheduled updates and multiple AI models each used for a specific job.</p>
       <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Finnhub</span><span class="tag">Claude API</span></div>
     </div>
   </div>
@@ -244,12 +248,13 @@
   <div class="proj">
     <div class="media m-phone m-mix">
       <span class="badge" data-en="BUILT IN 2 DAYS" data-he="נבנה ביומיים">BUILT IN 2 DAYS</span>
-      <img src="./assets/voiceplan.jpeg" alt="VoicePlan app">
+      <img src="./assets/voiceplan.jpeg" alt="VoicePlan daily briefing with recommended tasks and a voice recorder">
     </div>
     <div>
       <h3>VoicePlan</h3>
-      <div class="role" data-en="Solo · built in 2 days · voice-to-task planner" data-he="עצמאי · נבנה ביומיים · מתכנן משימות מקול">Solo · built in 2 days · voice-to-task planner</div>
-      <p data-en="Speak a memo; ElevenLabs transcribes, Gemini parses it into prioritized tasks, and it syncs to Google Calendar. It spots conflicts, parallelizes what it can, and sends a daily AI schedule summary with practical tips. In daily use by my family." data-he="מקליטים הודעה; ElevenLabs מתמלל, Gemini מפרק למשימות מתועדפות, והכל מסתנכרן ליומן גוגל. מזהה כפילויות, מקביל מה שאפשר, ושולח סיכום לוז יומי עם טיפים מעשיים. בשימוש יומיומי של המשפחה שלי.">Speak a memo; ElevenLabs transcribes, Gemini parses it into prioritized tasks, and it syncs to Google Calendar. It spots conflicts, parallelizes what it can, and sends a daily AI schedule summary with practical tips. In daily use by my family.</p>
+      <div class="role" data-en="Solo · built in 2 days · voice-to-task coordination tool" data-he="עצמאי · נבנה ביומיים · מתכנן משימות מקול">Solo · built in 2 days · voice-to-task coordination tool</div>
+      <p data-en="Turns loose requests into an organized, tracked plan. Record a voice memo and ElevenLabs transcribes it, Gemini breaks it into prioritized tasks, and they sync straight to Google Calendar. The system flags scheduling conflicts, finds tasks that can run in parallel, and sends a daily schedule summary with practical next steps. My family uses it every day to coordinate." data-he="מקליטים הודעה; ElevenLabs מתמלל, Gemini מפרק למשימות מתועדפות, והכל מסתנכרן ליומן גוגל. מזהה כפילויות, מקביל מה שאפשר, ושולח סיכום לוז יומי עם טיפים מעשיים. בשימוש יומיומי של המשפחה שלי.">Turns loose requests into an organized, tracked plan. Record a voice memo and ElevenLabs transcribes it, Gemini breaks it into prioritized tasks, and they sync straight to Google Calendar. The system flags scheduling conflicts, finds tasks that can run in parallel, and sends a daily schedule summary with practical next steps. My family uses it every day to coordinate.</p>
+      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; capturing requests, keeping deadlines and priorities visible, and catching conflicts before they become problems. It's the same tracking and follow-up discipline as day-to-day operations work."><b>What it shows:</b> capturing requests, keeping deadlines and priorities visible, and catching conflicts before they become problems. It's the same tracking and follow-up discipline as day-to-day operations work.</p>
       <div class="tags"><span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">ElevenLabs</span><span class="tag">Gemini</span><span class="tag">Google Calendar</span></div>
     </div>
   </div>
@@ -315,6 +320,7 @@
   var shot = document.getElementById('stShot');
   if(shot){
     var list = shot.getAttribute('data-imgs').split(',');
+    var alts = (shot.getAttribute('data-alts') || '').split('|');
     var media = shot.parentElement;
     var dotsBox = media.querySelector('[data-dots]');
     if(dotsBox){ list.forEach(function(_,k){ var d=document.createElement('i'); if(k===0)d.className='on'; dotsBox.appendChild(d); }); }
@@ -325,6 +331,7 @@
       i = (n + list.length) % list.length;
       shot.style.opacity = '0';
       shot.src = list[i];
+      if(alts[i]) shot.alt = alts[i];
       if(dots[i]) dots[i].classList.add('on');
     }
     shot.addEventListener('load', function(){ shot.style.opacity = '1'; });
