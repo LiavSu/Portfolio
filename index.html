@@ -284,13 +284,16 @@
   </div>
 
   <div class="proj">
-    <div class="media m-orange">
+    <div class="media m-phone m-orange">
       <span class="badge" data-en="BOWLING 7" data-he="באולינג 7">BOWLING 7</span>
-      <div class="media-label" data-en="Shift<br>scheduling" data-he="סידור<br>משמרות">Shift<br>scheduling</div>
+      <img id="shShot" src="./assets/shifts-1.jpg" alt="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff" data-imgs="./assets/shifts-1.jpg,./assets/shifts-2.jpg,./assets/shifts-3.jpg" data-alts="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff|Large buttons to download the shift Excel, download availability, and build the week's schedule, built for older staff|Employee list with large role labels and edit controls, names blurred, built for older staff" data-alts-he="מסך הבית לניהול משמרות שבועי, עם כפתורים גדולים ליצירת הטופס ולהורדת סידור האקסל, שנבנה לצוות מבוגר|כפתורים גדולים להורדת סידור האקסל, להורדת הזמינות ולבניית הסידור, שנבנו לצוות מבוגר|רשימת עובדים עם תוויות תפקיד גדולות וכפתורי עריכה, השמות מטושטשים, שנבנתה לצוות מבוגר">
+      <button class="nav prev" aria-label="Previous">&#8249;</button>
+      <button class="nav next" aria-label="Next">&#8250;</button>
+      <div class="dots" data-dots></div>
     </div>
     <div>
       <h3 data-en="Shift Scheduling — Bowling 7" data-he="סידור משמרות — באולינג 7">Shift Scheduling — Bowling 7</h3>
-      <div class="role" data-en="Laser City, Beer Sheva · built for senior staff" data-he="לייזר סיטי, באר שבע · נבנה לצוות מבוגר">Laser City, Beer Sheva · built for senior staff</div>
+      <div class="role" data-en="Laser City, Beer Sheva · built for older staff" data-he="לייזר סיטי, באר שבע · נבנה לצוות מבוגר">Laser City, Beer Sheva · built for older staff</div>
       <p data-en="Coordinates six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — around what people can actually work. Staff submit availability and role preferences in a Google Form, and the app builds the week's shifts from those answers. The screen is made for older employees: type sized for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop." data-he="מתאם שישה תפקידים — דלפק, קפיטריה, מטבח, לייזר, מלצר ופיקולו — לפי מה שאנשים באמת יכולים לעבוד. הצוות מגיש זמינות והעדפות תפקיד בטופס גוגל, והמערכת בונה מהתשובות את סידור השבוע. המסך נבנה לעובדים מבוגרים: טקסט בגודל לגיל 65 ומעלה, ניגודיות גבוהה, וכפתורים עם אייקונים גדולים, בלי גרירה ושחרור.">Coordinates six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — around what people can actually work. Staff submit availability and role preferences in a Google Form, and the app builds the week's shifts from those answers. The screen is made for older employees: type sized for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop.</p>
       <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; coordinating a multi-role team without rebuilding the roster by hand, on a screen senior staff can actually use." data-he="&lt;b&gt;מה זה מראה:&lt;/b&gt; תיאום צוות מרובה-תפקידים בלי לבנות את הסידור ידנית, על מסך שצוות מבוגר באמת יכול להשתמש בו."><b>What it shows:</b> coordinating a multi-role team without rebuilding the roster by hand, on a screen senior staff can actually use.</p>
       <div class="tags"><span class="tag">Next.js</span><span class="tag">Google Forms</span><span class="tag">Supabase</span><span class="tag">Make</span></div>
@@ -391,6 +394,9 @@
       var v = el.getAttribute('data-' + l);
       if(v !== null){ el.innerHTML = v; }
     });
+    document.querySelectorAll('img[data-imgs]').forEach(function(shot){
+      if(shot._setAlt) shot._setAlt();
+    });
   }
   btn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'he' : 'en'); });
 
@@ -403,23 +409,28 @@
     vid.addEventListener('volumechange', function(){ if(!vid.muted) um.classList.add('hide'); });
   }
 
-  // Phone carousels (StockTalk, Pivotly): prev/next arrows
+  // Phone carousels: prev/next arrows
   document.querySelectorAll('img[data-imgs]').forEach(function(shot){
     var list = shot.getAttribute('data-imgs').split(',');
-    var alts = (shot.getAttribute('data-alts') || '').split('|');
     var media = shot.parentElement;
     var dotsBox = media.querySelector('[data-dots]');
     if(dotsBox){ list.forEach(function(_,k){ var d=document.createElement('i'); if(k===0)d.className='on'; dotsBox.appendChild(d); }); }
     var dots = dotsBox ? dotsBox.querySelectorAll('i') : [];
     var i = 0;
+    function altsForLang(){
+      var useHe = document.documentElement.lang === 'he' && shot.getAttribute('data-alts-he');
+      return (shot.getAttribute(useHe ? 'data-alts-he' : 'data-alts') || '').split('|');
+    }
     function show(n){
       if(dots[i]) dots[i].classList.remove('on');
       i = (n + list.length) % list.length;
       shot.style.opacity = '0';
       shot.src = list[i];
+      var alts = altsForLang();
       if(alts[i]) shot.alt = alts[i];
       if(dots[i]) dots[i].classList.add('on');
     }
+    shot._setAlt = function(){ var alts = altsForLang(); if(alts[i]) shot.alt = alts[i]; };
     shot.addEventListener('load', function(){ shot.style.opacity = '1'; });
     var prev = media.querySelector('.nav.prev'), next = media.querySelector('.nav.next');
     if(prev) prev.addEventListener('click', function(){ show(i - 1); });
