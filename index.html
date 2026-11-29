@@ -101,7 +101,7 @@
   .m-phone{aspect-ratio:9/16;max-width:280px;margin:0 auto;border:7px solid var(--ink);
     border-radius:30px;box-shadow:var(--sh)}
   .m-phone img{border-radius:22px}
-  #stShot{transition:opacity .35s ease}
+  #stShot,.media img[data-imgs]{transition:opacity .35s ease}
   /* slideshow arrows */
   .m-phone .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;
     width:42px;height:42px;border-radius:50%;border:none;cursor:pointer;
@@ -128,9 +128,22 @@
   .badge{position:absolute;top:14px;left:14px;background:#fff;color:var(--ink);font-weight:800;
     border-radius:30px;padding:5px 14px;font-size:12px;box-shadow:var(--sh)}
   .badge.live{color:#fff;background:var(--orange)}
+  .badge.dev{color:#fff;background:var(--teal-d)}
   .proj h3{font-size:25px;font-weight:900;letter-spacing:-.5px;margin-bottom:6px}
   .proj .role{color:var(--teal-d);font-size:14px;font-weight:800;margin-bottom:12px}
   .proj p{color:var(--muted);font-size:15.5px;margin-bottom:16px;font-weight:500}
+  .proj p.shows{color:#73818c;font-size:13.5px;font-weight:500;line-height:1.55;margin-top:-6px}
+  .proj p.shows b{font-weight:700;color:var(--muted)}
+  html[dir="rtl"] .proj p.shows.keep-en{direction:ltr;text-align:right}
+  .media-label{font-size:clamp(26px,3.2vw,34px);font-weight:900;letter-spacing:-.6px;line-height:1.05;color:var(--ink);padding:28px;max-width:12ch}
+  .proj .links{display:flex;flex-wrap:wrap;gap:10px 16px;margin-bottom:14px}
+  .proj .links a{color:var(--teal-d);font-size:14px;font-weight:800;border-bottom:2px solid var(--mint)}
+  .proj .links a:hover{color:var(--orange-d);border-bottom-color:var(--orange)}
+  .proj p.artcap{color:#73818c;font-size:12.5px;font-weight:700;letter-spacing:.2px;margin-top:-6px}
+  .proj p.next{color:var(--teal-d);font-size:13.5px;font-weight:700;line-height:1.5;margin-top:-4px}
+  .proj .lesson{max-width:320px;display:flex;flex-direction:column;gap:8px;margin-top:16px}
+  .proj .lesson .lk{font-size:12px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--orange)}
+  .proj .lesson video{width:100%;border-radius:18px;background:#08151d;display:block}
   .tags{display:flex;flex-wrap:wrap;gap:8px}
   .tag{font-size:12px;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:8px;padding:5px 11px}
   @media(max-width:780px){.proj{grid-template-columns:1fr}.proj:nth-child(odd) .media{order:0}}
@@ -228,15 +241,16 @@
   <div class="proj">
     <div class="media m-phone m-teal">
       <span class="badge" data-en="BUILT IN 3 DAYS" data-he="נבנה ב-3 ימים">BUILT IN 3 DAYS</span>
-      <img id="stShot" src="./assets/stocktalk-1.jpeg" alt="StockTalk screens" data-imgs="./assets/stocktalk-1.jpeg,./assets/stocktalk-2.jpeg,./assets/stocktalk-3.jpeg,./assets/stocktalk-4.jpeg,./assets/stocktalk-5.jpeg">
+      <img id="stShot" src="./assets/stocktalk-1.jpeg" alt="StockTalk portfolio overview with total value, profit and loss, and open positions" data-imgs="./assets/stocktalk-1.jpeg,./assets/stocktalk-2.jpeg,./assets/stocktalk-3.jpeg,./assets/stocktalk-4.jpeg,./assets/stocktalk-5.jpeg" data-alts="StockTalk portfolio overview with total value, profit and loss, and open positions|StockTalk daily market briefing summarized by Grok, with live-feed highlights|StockTalk chart setups with entry, stop, and target levels for XLE and AAPL|StockTalk watchlist with live prices for TSLA, SPY, and QQQ|StockTalk side menu with dashboard, news, setups, watchlist, and journal">
       <button class="nav prev" aria-label="Previous">&#8249;</button>
       <button class="nav next" aria-label="Next">&#8250;</button>
       <div class="dots" data-dots></div>
     </div>
     <div>
       <h3>StockTalk</h3>
-      <div class="role" data-en="Solo · built in 3 days · financial terminal &amp; portfolio tracker" data-he="עצמאי · נבנה ב-3 ימים · טרמינל פיננסי ומעקב תיק">Solo · built in 3 days · financial terminal &amp; portfolio tracker</div>
-      <p data-en="Upload a screenshot from any brokerage and it builds a live portfolio — holdings, quantities, entry prices. Live prices &amp; news from Finnhub, X news summarized via Grok + Make twice a day, and a cross-source AI digest from Gemini that flags your own tickers. Drop in a chart and the Claude API returns an entry / stop / exit strategy." data-he="מעלים צילום מכל בית השקעות והמערכת בונה תיק חי — אחזקות, כמויות, מחירי כניסה. מחירים וחדשות בזמן אמת מ-Finnhub, חדשות מ-X מסוכמות דרך Grok + Make פעמיים ביום, וסיכום AI חוצה-מקורות מ-Gemini שמדגיש את המניות שלך. מעלים גרף ו-Claude API מחזיר אסטרטגיית כניסה / סטופ / יציאה.">Upload a screenshot from any brokerage and it builds a live portfolio — holdings, quantities, entry prices. Live prices &amp; news from Finnhub, X news summarized via Grok + Make twice a day, and a cross-source AI digest from Gemini that flags your own tickers. Drop in a chart and the Claude API returns an entry / stop / exit strategy.</p>
+      <div class="role" data-en="Solo · built in 3 days · portfolio tracking &amp; information workflow" data-he="עצמאי · נבנה ב-3 ימים · טרמינל פיננסי ומעקב תיק">Solo · built in 3 days · portfolio tracking &amp; information workflow</div>
+      <p data-en="Replaces manual portfolio bookkeeping with an automated workflow. Upload a screenshot from any brokerage and the system extracts holdings, quantities and entry prices into a live, structured tracker, with no manual data entry. It consolidates three information streams into one view: live prices and news from Finnhub, X news summarized twice a day on a schedule (Grok + Make), and a cross-source digest from Gemini that flags only the tickers you hold. For a chart you upload, the Claude API drafts a structured entry, stop and exit plan." data-he="מעלים צילום מכל בית השקעות והמערכת בונה תיק חי — אחזקות, כמויות, מחירי כניסה. מחירים וחדשות בזמן אמת מ-Finnhub, חדשות מ-X מסוכמות דרך Grok + Make פעמיים ביום, וסיכום AI חוצה-מקורות מ-Gemini שמדגיש את המניות שלך. מעלים גרף ו-Claude API מחזיר אסטרטגיית כניסה / סטופ / יציאה.">Replaces manual portfolio bookkeeping with an automated workflow. Upload a screenshot from any brokerage and the system extracts holdings, quantities and entry prices into a live, structured tracker, with no manual data entry. It consolidates three information streams into one view: live prices and news from Finnhub, X news summarized twice a day on a schedule (Grok + Make), and a cross-source digest from Gemini that flags only the tickers you hold. For a chart you upload, the Claude API drafts a structured entry, stop and exit plan.</p>
+      <p class="shows keep-en" data-en="&lt;b&gt;What it shows:&lt;/b&gt; turning scattered, unstructured inputs into one accurate, up-to-date tracker, with scheduled updates and multiple AI models each used for a specific job."><b>What it shows:</b> turning scattered, unstructured inputs into one accurate, up-to-date tracker, with scheduled updates and multiple AI models each used for a specific job.</p>
       <div class="tags"><span class="tag">JavaScript</span><span class="tag">Node.js</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Finnhub</span><span class="tag">Claude API</span></div>
     </div>
   </div>
@@ -244,13 +258,94 @@
   <div class="proj">
     <div class="media m-phone m-mix">
       <span class="badge" data-en="BUILT IN 2 DAYS" data-he="נבנה ביומיים">BUILT IN 2 DAYS</span>
-      <img src="./assets/voiceplan.jpeg" alt="VoicePlan app">
+      <img src="./assets/voiceplan.jpeg" alt="VoicePlan daily briefing with recommended tasks and a voice recorder">
     </div>
     <div>
       <h3>VoicePlan</h3>
-      <div class="role" data-en="Solo · built in 2 days · voice-to-task planner" data-he="עצמאי · נבנה ביומיים · מתכנן משימות מקול">Solo · built in 2 days · voice-to-task planner</div>
-      <p data-en="Speak a memo; ElevenLabs transcribes, Gemini parses it into prioritized tasks, and it syncs to Google Calendar. It spots conflicts, parallelizes what it can, and sends a daily AI schedule summary with practical tips. In daily use by my family." data-he="מקליטים הודעה; ElevenLabs מתמלל, Gemini מפרק למשימות מתועדפות, והכל מסתנכרן ליומן גוגל. מזהה כפילויות, מקביל מה שאפשר, ושולח סיכום לוז יומי עם טיפים מעשיים. בשימוש יומיומי של המשפחה שלי.">Speak a memo; ElevenLabs transcribes, Gemini parses it into prioritized tasks, and it syncs to Google Calendar. It spots conflicts, parallelizes what it can, and sends a daily AI schedule summary with practical tips. In daily use by my family.</p>
+      <div class="role" data-en="Solo · built in 2 days · voice-to-task coordination tool" data-he="עצמאי · נבנה ביומיים · מתכנן משימות מקול">Solo · built in 2 days · voice-to-task coordination tool</div>
+      <p data-en="Turns loose requests into an organized, tracked plan. Record a voice memo and ElevenLabs transcribes it, Gemini breaks it into prioritized tasks, and they sync straight to Google Calendar. The system flags scheduling conflicts, finds tasks that can run in parallel, and sends a daily schedule summary with practical next steps. My family uses it every day to coordinate." data-he="מקליטים הודעה; ElevenLabs מתמלל, Gemini מפרק למשימות מתועדפות, והכל מסתנכרן ליומן גוגל. מזהה כפילויות, מקביל מה שאפשר, ושולח סיכום לוז יומי עם טיפים מעשיים. בשימוש יומיומי של המשפחה שלי.">Turns loose requests into an organized, tracked plan. Record a voice memo and ElevenLabs transcribes it, Gemini breaks it into prioritized tasks, and they sync straight to Google Calendar. The system flags scheduling conflicts, finds tasks that can run in parallel, and sends a daily schedule summary with practical next steps. My family uses it every day to coordinate.</p>
+      <p class="shows keep-en" data-en="&lt;b&gt;What it shows:&lt;/b&gt; capturing requests, keeping deadlines and priorities visible, and catching conflicts before they become problems. It's the same tracking and follow-up discipline as day-to-day operations work."><b>What it shows:</b> capturing requests, keeping deadlines and priorities visible, and catching conflicts before they become problems. It's the same tracking and follow-up discipline as day-to-day operations work.</p>
       <div class="tags"><span class="tag">Next.js</span><span class="tag">Vercel</span><span class="tag">ElevenLabs</span><span class="tag">Gemini</span><span class="tag">Google Calendar</span></div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="media m-teal">
+      <span class="badge" data-en="BOWLING 7" data-he="באולינג 7">BOWLING 7</span>
+      <div class="media-label" data-en="Arrival<br>confirmation" data-he="אישור<br>הגעה">Arrival<br>confirmation</div>
+    </div>
+    <div>
+      <h3 data-en="Arrival Confirmation — Bowling 7" data-he="אישור הגעה — באולינג 7">Arrival Confirmation — Bowling 7</h3>
+      <div class="role" data-en="Laser City, Beer Sheva · group booking follow-up" data-he="לייזר סיטי, באר שבע · מעקב אחרי הזמנות קבוצה">Laser City, Beer Sheva · group booking follow-up</div>
+      <p data-en="Keeps group bookings from going quiet. Tied to Google Calendar, it sends a WhatsApp confirmation about 48 hours before the session and asks the group to confirm, cancel, or move the time. Sessions that are still unanswered show up in a daily email to the manager, so the routine follow-up runs on its own and the manager sees the bookings that still need a decision." data-he="שומר שהזמנות קבוצה ביומן לא יישארו בלי מענה. המערכת מחוברת ליומן גוגל, שולחת אישור בוואטסאפ כ-48 שעות לפני הפעילות, ומבקשת מהקבוצה לאשר, לבטל או להזיז. פעילויות שעדיין בלי מענה מופיעות במייל יומי למנהל, כך שהמעקב השוטף רץ לבד והמנהל רואה את ההזמנות שעדיין דורשות החלטה.">Keeps group bookings from going quiet. Tied to Google Calendar, it sends a WhatsApp confirmation about 48 hours before the session and asks the group to confirm, cancel, or move the time. Sessions that are still unanswered show up in a daily email to the manager, so the routine follow-up runs on its own and the manager sees the bookings that still need a decision.</p>
+      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; booking follow-up that runs on a schedule, so unconfirmed groups are caught before the session and the manager is pulled in only for what still needs a decision." data-he="&lt;b&gt;מה זה מראה:&lt;/b&gt; מעקב הזמנות שרץ לפי לוח זמנים, כך שקבוצות שלא אישרו נתפסות לפני הפעילות והמנהל נכנס רק למה שעדיין דורש החלטה."><b>What it shows:</b> booking follow-up that runs on a schedule, so unconfirmed groups are caught before the session and the manager is pulled in only for what still needs a decision.</p>
+      <div class="tags"><span class="tag">Google Calendar</span><span class="tag">WhatsApp</span><span class="tag">Make</span><span class="tag">Supabase</span></div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="media m-phone m-orange">
+      <span class="badge" data-en="BOWLING 7" data-he="באולינג 7">BOWLING 7</span>
+      <img id="shShot" src="./assets/shifts-1.jpg" alt="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff" data-imgs="./assets/shifts-1.jpg,./assets/shifts-2.jpg,./assets/shifts-3.jpg" data-alts="Weekly shift home with large buttons to create the form and download the Excel schedule, built for older staff|Large buttons to download the shift Excel, download availability, and build the week's schedule, built for older staff|Employee list with large role labels and edit controls, names blurred, built for older staff" data-alts-he="מסך הבית לניהול משמרות שבועי, עם כפתורים גדולים ליצירת הטופס ולהורדת סידור האקסל, שנבנה לצוות מבוגר|כפתורים גדולים להורדת סידור האקסל, להורדת הזמינות ולבניית הסידור, שנבנו לצוות מבוגר|רשימת עובדים עם תוויות תפקיד גדולות וכפתורי עריכה, השמות מטושטשים, שנבנתה לצוות מבוגר">
+      <button class="nav prev" aria-label="Previous">&#8249;</button>
+      <button class="nav next" aria-label="Next">&#8250;</button>
+      <div class="dots" data-dots></div>
+    </div>
+    <div>
+      <h3 data-en="Shift Scheduling — Bowling 7" data-he="סידור משמרות — באולינג 7">Shift Scheduling — Bowling 7</h3>
+      <div class="role" data-en="Laser City, Beer Sheva · built for older staff" data-he="לייזר סיטי, באר שבע · נבנה לצוות מבוגר">Laser City, Beer Sheva · built for older staff</div>
+      <p data-en="Coordinates six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — around what people can actually work. Staff submit availability and role preferences in a Google Form, and the app builds the week's shifts from those answers. The screen is made for older employees: type sized for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop." data-he="מתאם שישה תפקידים — דלפק, קפיטריה, מטבח, לייזר, מלצר ופיקולו — לפי מה שאנשים באמת יכולים לעבוד. הצוות מגיש זמינות והעדפות תפקיד בטופס גוגל, והמערכת בונה מהתשובות את סידור השבוע. המסך נבנה לעובדים מבוגרים: טקסט בגודל לגיל 65 ומעלה, ניגודיות גבוהה, וכפתורים עם אייקונים גדולים, בלי גרירה ושחרור.">Coordinates six roles — counter, cafeteria, kitchen, laser, waiter, and piccolo — around what people can actually work. Staff submit availability and role preferences in a Google Form, and the app builds the week's shifts from those answers. The screen is made for older employees: type sized for age 65 and up, high contrast, and large icon buttons, with no drag-and-drop.</p>
+      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; coordinating a multi-role team without rebuilding the roster by hand, on a screen older staff can actually use." data-he="&lt;b&gt;מה זה מראה:&lt;/b&gt; תיאום צוות מרובה-תפקידים בלי לבנות את הסידור ידנית, על מסך שצוות מבוגר באמת יכול להשתמש בו."><b>What it shows:</b> coordinating a multi-role team without rebuilding the roster by hand, on a screen older staff can actually use.</p>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">Google Forms</span><span class="tag">Supabase</span><span class="tag">Make</span></div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="media m-mix">
+      <span class="badge" data-en="LIVE SINCE NOV 2026" data-he="באוויר מנובמבר 2026">LIVE SINCE NOV 2026</span>
+      <div class="media-label" data-en="Chad<br>Trading" data-he="צ'אד<br>טריידינג">Chad<br>Trading</div>
+    </div>
+    <div>
+      <h3 data-en="Chad Trading" data-he="צ'אד טריידינג">Chad Trading</h3>
+      <div class="role" data-en="Public markets-education brand · live since Nov 2026 · powered by Grok Bot" data-he="מותג ציבורי ללימוד שווקים · באוויר מנובמבר 2026 · מופעל על ידי Grok Bot">Public markets-education brand · live since Nov 2026 · powered by Grok Bot</div>
+      <p data-en="An AI presenter, clearly labelled as AI and carrying a not-financial-advice disclaimer, explains the day's market news with a short practical takeaway in fast-cut vertical videos. Liav set it up and oversees a fully autonomous multi-agent team powered by Grok Bot. Twice a day, a news-scout agent researches and ranks 3–5 headlines with sources. A studio agent writes the script and creative direction, clips are generated with Google Flow (Veo), and an independent QA agent fact-checks every number against its sources and checks format and character consistency, dropping a failed clip or holding the video. Publishing is scheduled through Metricool, every post is checked live on each network, and a daily credit budget cap keeps the run from overspending. It publishes a morning video and an evening video every day, plus a weekly special." data-he="מגיש AI, שמסומן בבירור כ-AI ועם הסתייגות שזה אינו ייעוץ השקעות, מסביר את חדשות השוק של היום עם לקח מעשי קצר בסרטונים אנכיים בקצב מהיר. ליאב הקים ומפקח על צוות סוכנים אוטונומי לגמרי, מופעל על ידי Grok Bot. פעמיים ביום סוכן סקאוט חוקר ומדרג 3–5 כותרות עם מקורות. סוכן סטודיו כותב תסריט וכיוון קריאייטיב, הקליפים נוצרים ב-Google Flow (Veo), וסוכן בקרת איכות עצמאי בודק כל מספר מול המקורות וגם עקביות של פורמט ודמות — וזורק קליפ שנכשל או עוצר את הסרטון. הפרסום מתוזמן ב-Metricool, כל פוסט נבדק בשידור חי בכל רשת, ותקרת קרדיט יומית מונעת חריגה מהתקציב. בכל יום עולים סרטון בוקר וסרטון ערב, וגם פינה שבועית.">An AI presenter, clearly labelled as AI and carrying a not-financial-advice disclaimer, explains the day's market news with a short practical takeaway in fast-cut vertical videos. Liav set it up and oversees a fully autonomous multi-agent team powered by Grok Bot. Twice a day, a news-scout agent researches and ranks 3–5 headlines with sources. A studio agent writes the script and creative direction, clips are generated with Google Flow (Veo), and an independent QA agent fact-checks every number against its sources and checks format and character consistency, dropping a failed clip or holding the video. Publishing is scheduled through Metricool, every post is checked live on each network, and a daily credit budget cap keeps the run from overspending. It publishes a morning video and an evening video every day, plus a weekly special.</p>
+      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; a daily publishing operation where research, scripting, checks, and release stay on a schedule, with a person overseeing the system rather than cutting each video by hand." data-he="&lt;b&gt;מה זה מראה:&lt;/b&gt; תפעול פרסום יומי שבו מחקר, תסריט, בדיקה והעלאה נשארים על לוח זמנים, ואדם מפקח על המערכת במקום לערוך כל סרטון ידנית."><b>What it shows:</b> a daily publishing operation where research, scripting, checks, and release stay on a schedule, with a person overseeing the system rather than cutting each video by hand.</p>
+      <div class="links">
+        <a href="https://www.tiktok.com/@chad_trading" target="_blank" rel="noopener noreferrer" data-en="TikTok profile" data-he="פרופיל טיקטוק">TikTok profile</a>
+        <a href="https://www.instagram.com/chad.trading/" target="_blank" rel="noopener noreferrer" data-en="Instagram profile" data-he="פרופיל אינסטגרם">Instagram profile</a>
+        <a href="https://www.youtube.com/@chadtrading" target="_blank" rel="noopener noreferrer" data-en="YouTube profile" data-he="פרופיל יוטיוב">YouTube profile</a>
+      </div>
+      <div class="tags"><span class="tag">Grok Bot</span><span class="tag">Google Flow</span><span class="tag">Metricool</span></div>
+    </div>
+  </div>
+
+  <div class="proj">
+    <div class="media m-phone m-mix">
+      <span class="badge dev" data-en="IN DEVELOPMENT" data-he="בפיתוח">IN DEVELOPMENT</span>
+      <img id="pvShot" src="./assets/pivotly-app-world-02.jpg" alt="Pivotly app screen of World 2, The Gilded Exchange analysis room, with Ask Bruno" data-imgs="./assets/pivotly-app-world-02.jpg,./assets/pivotly-app-world-03.jpg,./assets/pivotly-app-lesson.jpg,./assets/pivotly-app-quiz.jpg,./assets/pivotly-world-01.webp,./assets/pivotly-world-04.webp,./assets/pivotly-world-05.webp" data-alts="Pivotly app screen of World 2, The Gilded Exchange analysis room, with Ask Bruno|Pivotly app screen of World 3, Tidebound Atlas island map, with completed checkpoints|Pivotly lesson screen on doji features, showing a Long-Legged Doji and a Rickshaw Man|Pivotly visual quiz asking to identify a doji variant from a chart|In-development world art: World 1, The Evidence Circuit, neon apex raceway|In-development world art: World 4, The Pressure Forge, risk-forge railway|In-development world art: World 5, Signal Nexus, signal-nexus corridor" data-alts-he="מסך האפליקציה של Pivotly בעולם 2, חדר הניתוח של הבורסה המוזהבת, עם כפתור שאל את ברונו|מסך האפליקציה של Pivotly בעולם 3, מפת האי של אטלס הגאות, עם נקודות ביקורת שהושלמו|מסך שיעור ב-Pivotly על מאפייני דוגי, עם לונג-לגד דוגי וריקשו מאן|חידון ויזואלי ב-Pivotly שמבקש לזהות סוג של דוגי לפי גרף|אמנות עולם בפיתוח: עולם 1, מעגל הראיות, מסלול ניאון|אמנות עולם בפיתוח: עולם 4, כור הלחץ, רכבת הסיכון|אמנות עולם בפיתוח: עולם 5, צומת האותות, מסדרון הסקיף">
+      <button class="nav prev" aria-label="Previous">&#8249;</button>
+      <button class="nav next" aria-label="Next">&#8250;</button>
+      <div class="dots" data-dots></div>
+    </div>
+    <div>
+      <h3>Pivotly</h3>
+      <div class="role" data-en="In development · private English learning app" data-he="בפיתוח · אפליקציית לימוד פרטית באנגלית">In development · private English learning app</div>
+      <p data-en="Pivotly teaches technical analysis and candlestick pattern recognition. It is a mobile-first, game-like learning app — short lessons, retrieval quizzes, visual chart challenges, and mastery tests — organised as a progression through nine themed worlds. It is a private English web app for Liav and a small invited group, built and run by an autonomous multi-agent team he directs, with curriculum, content QA, 3D worlds, and release readiness each owned by its own agent. Worlds 1–3 have reviewed content, quizzes, and saved progress; World 4 is an earlier 2D version; Worlds 5–9 are planned, and the real 3D worlds are still being built." data-he="Pivotly מלמדת ניתוח טכני וזיהוי תבניות נרות יפניים. זו אפליקציית לימוד שמרגישה כמו משחק ומותאמת לנייד — שיעורים קצרים, חידוני שליפה, אתגרי גרף ומבחני שליטה — כמסע דרך תשעה עולמות. זו אפליקציית ווב פרטית באנגלית לליאב ולקבוצה קטנה של מוזמנים, שנבנית ומנוהלת על ידי צוות סוכני AI אוטונומי שהוא מכוון: תוכנית לימודים, בקרת תוכן, עולמות תלת-ממד ומוכנות להשקה, כל אחד בבעלות סוכן משלו. בעולמות 1–3 יש תוכן שעבר ביקורת, חידונים והתקדמות שנשמרת; עולם 4 קיים בגרסת 2D מוקדמת; עולמות 5–9 מתוכננים, ועולמות התלת-ממד האמיתיים עדיין נבנים.">Pivotly teaches technical analysis and candlestick pattern recognition. It is a mobile-first, game-like learning app — short lessons, retrieval quizzes, visual chart challenges, and mastery tests — organised as a progression through nine themed worlds. It is a private English web app for Liav and a small invited group, built and run by an autonomous multi-agent team he directs, with curriculum, content QA, 3D worlds, and release readiness each owned by its own agent. Worlds 1–3 have reviewed content, quizzes, and saved progress; World 4 is an earlier 2D version; Worlds 5–9 are planned, and the real 3D worlds are still being built.</p>
+      <p class="artcap" data-en="Real app screens — Worlds 2 and 3, a lesson and a visual quiz — plus in-development art for Worlds 1, 4 and 5." data-he="מסכים אמיתיים מהאפליקציה — עולמות 2 ו-3, שיעור וחידון ויזואלי — ועוד אמנות בפיתוח לעולמות 1, 4 ו-5.">Real app screens — Worlds 2 and 3, a lesson and a visual quiz — plus in-development art for Worlds 1, 4 and 5.</p>
+      <p class="shows" data-en="&lt;b&gt;Quizzes:&lt;/b&gt; multiple-choice and chart-reading questions with explanations, plus a summary mastery test per world." data-he="&lt;b&gt;חידונים:&lt;/b&gt; שאלות אמריקאיות ושאלות קריאת גרף עם הסבר, ובנוסף מבחן שליטה מסכם לכל עולם."><b>Quizzes:</b> multiple-choice and chart-reading questions with explanations, plus a summary mastery test per world.</p>
+      <p class="next" data-en="Coming next: Bruno, an in-app AI text mentor (tutor chat) — planned, not yet built." data-he="הבא בתור: ברונו, מנטור טקסט מבוסס AI בתוך האפליקציה (צ'אט מורה) — מתוכנן, עדיין לא נבנה.">Coming next: Bruno, an in-app AI text mentor (tutor chat) — planned, not yet built.</p>
+      <p class="shows" data-en="&lt;b&gt;What it shows:&lt;/b&gt; a learning operation still being built — sequenced worlds, a check after the lesson, and a person directing the agents that prepare and release it." data-he="&lt;b&gt;מה זה מראה:&lt;/b&gt; תפעול לימוד שעדיין נבנה — עולמות לפי סדר, בדיקה אחרי השיעור, ואדם שמכוון את הסוכנים שמכינים ומשחררים אותו."><b>What it shows:</b> a learning operation still being built — sequenced worlds, a check after the lesson, and a person directing the agents that prepare and release it.</p>
+      <div class="links">
+        <a href="https://www.instagram.com/pivotly.ai/" target="_blank" rel="noopener noreferrer" data-en="Instagram profile" data-he="פרופיל אינסטגרם">Instagram profile</a>
+        <a href="https://www.tiktok.com/@pivotly.ai" target="_blank" rel="noopener noreferrer" data-en="TikTok profile" data-he="פרופיל טיקטוק">TikTok profile</a>
+        <a href="https://www.youtube.com/@PivotlyAI" target="_blank" rel="noopener noreferrer" data-en="YouTube profile" data-he="פרופיל יוטיוב">YouTube profile</a>
+      </div>
+      <div class="tags"><span class="tag">Next.js</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Vitest</span><span class="tag">Playwright</span></div>
+      <div class="lesson">
+        <div class="lk" data-en="Sample lesson" data-he="שיעור לדוגמה">Sample lesson</div>
+        <p data-en="World 1 lesson clip: how one candlestick is built — open, high, low, and close — and why a real candle is messier than the textbook drawing." data-he="קליפ שיעור מעולם 1: איך נר יפני אחד נבנה — פתיחה, שיא, שפל וסגירה — ולמה נר אמיתי מבולגן יותר מהציור בספר.">World 1 lesson clip: how one candlestick is built — open, high, low, and close — and why a real candle is messier than the textbook drawing.</p>
+        <video src="./assets/pivotly-sample-lesson.mp4" poster="./assets/pivotly-sample-lesson-poster.jpg" controls playsinline preload="metadata" aria-label="Sample lesson: how one candlestick works"></video>
+      </div>
     </div>
   </div>
 
@@ -299,6 +394,9 @@
       var v = el.getAttribute('data-' + l);
       if(v !== null){ el.innerHTML = v; }
     });
+    document.querySelectorAll('img[data-imgs]').forEach(function(shot){
+      if(shot._setAlt) shot._setAlt();
+    });
   }
   btn.addEventListener('click', function(){ applyLang(lang === 'en' ? 'he' : 'en'); });
 
@@ -311,27 +409,33 @@
     vid.addEventListener('volumechange', function(){ if(!vid.muted) um.classList.add('hide'); });
   }
 
-  // StockTalk phone: manual navigation with prev/next arrows
-  var shot = document.getElementById('stShot');
-  if(shot){
+  // Phone carousels: prev/next arrows
+  document.querySelectorAll('img[data-imgs]').forEach(function(shot){
     var list = shot.getAttribute('data-imgs').split(',');
     var media = shot.parentElement;
     var dotsBox = media.querySelector('[data-dots]');
     if(dotsBox){ list.forEach(function(_,k){ var d=document.createElement('i'); if(k===0)d.className='on'; dotsBox.appendChild(d); }); }
     var dots = dotsBox ? dotsBox.querySelectorAll('i') : [];
     var i = 0;
+    function altsForLang(){
+      var useHe = document.documentElement.lang === 'he' && shot.getAttribute('data-alts-he');
+      return (shot.getAttribute(useHe ? 'data-alts-he' : 'data-alts') || '').split('|');
+    }
     function show(n){
       if(dots[i]) dots[i].classList.remove('on');
       i = (n + list.length) % list.length;
       shot.style.opacity = '0';
       shot.src = list[i];
+      var alts = altsForLang();
+      if(alts[i]) shot.alt = alts[i];
       if(dots[i]) dots[i].classList.add('on');
     }
+    shot._setAlt = function(){ var alts = altsForLang(); if(alts[i]) shot.alt = alts[i]; };
     shot.addEventListener('load', function(){ shot.style.opacity = '1'; });
     var prev = media.querySelector('.nav.prev'), next = media.querySelector('.nav.next');
     if(prev) prev.addEventListener('click', function(){ show(i - 1); });
     if(next) next.addEventListener('click', function(){ show(i + 1); });
-  }
+  });
 </script>
 </body>
 </html>
