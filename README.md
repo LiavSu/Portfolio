@@ -1,20 +1,58 @@
-# Liav Sulimani — Portfolio
+<div dir="rtl" lang="he">
 
-A single-page portfolio showcasing three AI & automation systems I built solo:
+# תיק העבודות של ליאב סולימני
 
-- **Automated Highlights (Laser Tag)** — a pure-algorithm computer-vision pipeline that turns 12 live cameras into branded, sellable highlight reels.
-- **StockTalk** — a financial news terminal & portfolio tracker (screenshot-to-portfolio, multi-source AI news, Claude-powered chart strategy).
-- **VoicePlan** — a voice-to-task planner (ElevenLabs → Gemini → Google Calendar).
+אתר אישי חד-עמודי של ליאב סולימני. האתר דו-לשוני, עברית ואנגלית, ומציג עבודות אוטומציה לקראת משרת סטודנט באוטומציה, ב-AI או בפרודקט.
 
-Bilingual (English / Hebrew, with RTL support). Static site — no build step.
+האתר באוויר: <https://portfolio-eight-eta-mb6gm0vtxd.vercel.app/>
 
-## Run locally
-Open `index.html` in a browser.
+## מה האתר
 
-## Structure
+עמוד סטטי אחד, בלי שלב בנייה ובלי תלויות. מתג השפה מחליף את הטקסט בין עברית לאנגלית. בעברית כיוון העמוד הוא מימין לשמאל.
+
+## מה מופיע בעמוד
+
+- **פתיח.** משפט על כלי אוטומציה לתפעול, עם מערכת ההיילייטס ללייזר טאג מ-12 מצלמות ועם כלי סידור המשמרות של באולינג 7. מהפתיח אפשר לעבור לעבודות, להוריד את קורות החיים כ-PDF, או לפתוח את פרופיל GitHub הציבורי.
+- **אודות.** זמני הבנייה שרשומים בעמוד, וניהול צוות. הספירות שבעמוד: 3 מערכות בשימוש, 3 כלים אישיים, 1 בפיתוח, כ-3,000 שחקנים בחודש במקום (כ-250 קבוצות), וצוות של 20.
+- **עבודות.**
+  - **מערכות בשימוש:** היילייטס אוטומטיים ללייזר טאג, סידור משמרות לבאולינג 7, ואישור הגעה ב-SMS ללייזר סיטי בבאר שבע.
+  - **כלים אישיים:** StockTalk, VoicePlan וצ'אד טריידינג.
+  - **בפיתוח, ממתין לאישור:** Pivotly.
+- **כישורים.** כלים ושפות, ולידם קישור ל-GitHub.
+- **יצירת קשר.** שורה על חיפוש משרת סטודנט, הורדת קורות החיים, וקישור ל-GitHub. קישור ההורדה מופיע גם בתחתית העמוד.
+
+## איך זה בנוי
+
+המאגר הוא אתר סטטי:
+
+- HTML, CSS ו-JavaScript בתוך `index.html`. אין מסגרת ואין מנהל חבילות.
+- תמונות, סרטונים וקובץ קורות החיים נמצאים בתיקייה `assets`.
+- האתר מפורסם ב-Vercel. במאגר אין קובץ הגדרות נפרד לפריסה.
+
+## צפייה
+
+[לפתוח את האתר](https://portfolio-eight-eta-mb6gm0vtxd.vercel.app/)
+
+## הרצה מקומית
+
+לשכפל את המאגר, ואז אחת משתי דרכים:
+
+1. לפתוח את `index.html` בדפדפן.
+2. מתוך תיקיית המאגר להריץ שרת סטטי, למשל `python3 -m http.server`, ולפתוח את `http://localhost:8000`.
+
+השרת המקומי נוח יותר כשטוענים סרטונים וקבצים בנתיב יחסי.
+
+## מבנה הקבצים
+
+<div dir="ltr">
+
+```text
+index.html                   האתר כולו: סימון, עיצוב ותסריט
+assets/Liav_Sulimani_CV.pdf  קורות חיים להורדה
+assets/                      תמונות וסרטונים של העבודות
+README.md                    הקובץ הזה
 ```
-index.html        # the whole site (HTML + CSS + JS)
-assets/           # video + screenshots
-```
 
-Contact: sanliav7@gmail.com
+</div>
+
+</div>
